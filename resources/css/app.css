@@ -3,7 +3,53 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palet Netral. Hijau, kuning, merah hanya untuk status. */
+:root {
+    --bg-main: #f5f5f4;
+    --bg-panel: #ffffff;
+    --bg-input: #efefed;
+    --text-main: #1c1917;
+    --text-secondary: #57534e;
+    --line: #e2e0dd;
+    --primary: #292524;
+    --on-primary: #ffffff;
+    --ok: #0f7350;
+    --warn: #805600;
+    --bad: #b32f2a;
+    color-scheme: light;
+}
+
+.dark {
+    --bg-main: #0f0e0d;
+    --bg-panel: #1b1a18;
+    --bg-input: #131211;
+    --text-main: #f5f5f4;
+    --text-secondary: #a8a29e;
+    --line: rgb(214 211 209 / 0.14);
+    --primary: #e7e5e4;
+    --on-primary: #1c1917;
+    --ok: #22c78b;
+    --warn: #f2bd4b;
+    --bad: #f87878;
+    color-scheme: dark;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+    --color-main: var(--bg-main);
+    --color-panel: var(--bg-panel);
+    --color-input: var(--bg-input);
+    --color-ink: var(--text-main);
+    --color-muted: var(--text-secondary);
+    --color-line: var(--line);
+    --color-primary: var(--primary);
+    --color-on-primary: var(--on-primary);
+    --color-ok: var(--ok);
+    --color-warn: var(--warn);
+    --color-bad: var(--bad);
 }

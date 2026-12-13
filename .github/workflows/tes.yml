@@ -1,0 +1,27 @@
+name: Tes
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, sqlite3, pdo_sqlite
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: composer install --no-interaction
+      - run: cp .env.example .env && php artisan key:generate
+      - run: npm ci
+      - run: npm run build
+      - run: php artisan test
+      - run: vendor/bin/pint --test

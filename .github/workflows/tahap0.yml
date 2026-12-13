@@ -1,0 +1,65 @@
+name: Tahap 0 - Pasang Laravel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Cek apakah Laravel sudah ada
+        run: |
+          if [ -f artisan ]; then
+            echo "::error::Laravel sudah terpasang, tidak perlu dijalankan lagi."
+            exit 1
+          fi
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, sqlite3, pdo_sqlite, pdo_pgsql
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Pasang Laravel 13
+        run: composer create-project laravel/laravel "$RUNNER_TEMP/app" "^13.0" --no-interaction
+
+      - name: Gabungkan ke repo (file milik kita tidak ditimpa)
+        run: |
+          rsync -a --ignore-existing --exclude '.git' --exclude '.github' --exclude 'vendor' --exclude 'node_modules' "$RUNNER_TEMP/app/" ./
+          cat "$RUNNER_TEMP/app/.gitignore" .gitignore | awk 'NF && !seen[$0]++' > .gitignore.baru
+          mv .gitignore.baru .gitignore
+          composer install --no-interaction
+
+      - name: Pasang ikon Tabler
+        run: composer require secondnetwork/blade-tabler-icons --no-interaction
+
+      - name: Pasang Tailwind dan Alpine, lalu build
+        run: |
+          npm install
+          npm install alpinejs
+          printf "\nimport Alpine from 'alpinejs';\nwindow.Alpine = Alpine;\nAlpine.start();\n" >> resources/js/app.js
+          npm run build
+
+      - name: Tes
+        run: php artisan test
+
+      - name: Simpan ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git ls-files --cached | grep -qE '^(\.env$|vendor/|node_modules/)'; then
+            echo "::error::Ada file yang tidak boleh disimpan. Dibatalkan."
+            exit 1
+          fi
+          git commit -m "Tahap 0: pasang Laravel 13, Tailwind, Alpine, dan ikon Tabler"
+          git push

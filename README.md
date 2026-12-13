@@ -2,7 +2,7 @@
 
 Penulisan ulang GoJak TechOps (inventaris dan maintenance komputer serta printer) dengan Laravel, PHP, Tailwind CSS, dan ikon Tabler. Tema Netral, mendukung dark dan light.
 
-**Status:** Tahap 0. Laravel terpasang, tema Netral dan halaman awal dibuat; belum ada data dan belum dipasang di Vercel.
+**Status:** Tahap 0. Halaman awal sudah tayang di https://glaravel-gojak.vercel.app; database Neon belum dibuat dan belum ada data.
 
 ## Isi
 - [PRD](docs/PRD.md): kebutuhan dan tahapan

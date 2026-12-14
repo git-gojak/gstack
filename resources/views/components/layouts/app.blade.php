@@ -1,4 +1,4 @@
-@props(['title' => 'Dashboard', 'subtitle' => null])
+@props(['title' => 'Dashboard', 'subtitle' => null, 'sumber' => 'Data contoh'])
 
 @php
     // Halaman yang belum dibuat ditandai 'url' => null.
@@ -70,7 +70,7 @@
                         <h1 class="truncate text-xl font-bold lg:text-[26px]">{{ $title }}</h1>
                         <p class="truncate text-xs text-muted lg:text-[13px]">
                             @if ($subtitle)<span class="hidden lg:inline">{{ $subtitle }} · </span>@endif
-                            Data contoh
+                            {{ $sumber }}
                         </p>
                     </div>
                 </div>

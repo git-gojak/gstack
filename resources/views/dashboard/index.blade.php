@@ -1,4 +1,11 @@
-<x-layouts.app title="Dashboard" :subtitle="$tanggal">
+<x-layouts.app title="Dashboard" :subtitle="$tanggal" :sumber="$sumber">
+    @if ($galat)
+        <div class="rounded-2xl border border-line bg-panel p-6 text-center" role="alert">
+            <x-tabler-alert-circle class="mx-auto size-6 text-bad" aria-hidden="true" />
+            <p class="mt-2 font-semibold">Data gagal dimuat</p>
+            <p class="mt-1 text-sm text-muted">Coba muat ulang halaman sebentar lagi.</p>
+        </div>
+    @else
     <div class="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3.5">
         @foreach ($ringkasan as $kartu)
             <x-stat-card
@@ -22,17 +29,22 @@
                     </div>
                 @endforeach
             </div>
+            <div x-data="{ halaman: 1 }">
             <ul class="mt-3">
-                @foreach ($jadwal as $baris)
-                    <li class="flex min-h-[58px] items-center justify-between gap-3 border-b border-line py-2">
+                @forelse ($jadwal as $baris)
+                    <li x-show="halaman === {{ intdiv($loop->index, 5) + 1 }}" @if ($loop->index >= 5) style="display: none" @endif class="flex min-h-[58px] items-center justify-between gap-3 border-b border-line py-2">
                         <div class="min-w-0">
                             <p class="text-sm font-semibold break-words">{{ $baris['nama'] }}</p>
                             <p class="text-xs {{ $baris['warna'] }}">{{ $baris['keterangan'] }}</p>
                         </div>
                         <span class="shrink-0 text-[13px] text-muted">{{ $baris['tanggal'] }}</span>
                     </li>
-                @endforeach
+                @empty
+                    <li class="py-4 text-center text-sm text-muted">Belum ada jadwal.</li>
+                @endforelse
             </ul>
+            <x-pager :total="count($jadwal)" />
+            </div>
         </x-card>
 
         <x-card title="Monitoring Perangkat" subtitle="Komputer dan printer per unit" class="lg:order-1">
@@ -56,9 +68,10 @@
         </x-card>
 
         <x-card title="Aktivitas Terbaru" subtitle="Perawatan dan perbaikan" class="lg:order-3">
+            <div x-data="{ halaman: 1 }">
             <ul>
-                @foreach ($aktivitas as $baris)
-                    <li class="flex min-h-[60px] items-center justify-between gap-3 border-b border-line py-2">
+                @forelse ($aktivitas as $baris)
+                    <li x-show="halaman === {{ intdiv($loop->index, 5) + 1 }}" @if ($loop->index >= 5) style="display: none" @endif class="flex min-h-[60px] items-center justify-between gap-3 border-b border-line py-2">
                         <div class="min-w-0">
                             <p class="text-sm font-semibold break-words">{{ $baris['nama'] }}</p>
                             <p class="text-xs break-words text-muted">{{ $baris['keterangan'] }}</p>
@@ -68,8 +81,12 @@
                             <p class="mt-0.5 text-muted">{{ $baris['tanggal'] }}</p>
                         </div>
                     </li>
-                @endforeach
+                @empty
+                    <li class="py-4 text-center text-sm text-muted">Belum ada aktivitas.</li>
+                @endforelse
             </ul>
+            <x-pager :total="count($aktivitas)" />
+            </div>
         </x-card>
 
         <x-card title="Kondisi Perangkat" subtitle="Dari catatan terakhir tiap perangkat" class="lg:order-4">
@@ -95,4 +112,5 @@
             </table>
         </x-card>
     </div>
+    @endif
 </x-layouts.app>

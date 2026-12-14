@@ -16,7 +16,8 @@
         <div x-show="buka" style="display: none" class="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-line bg-panel p-1 shadow-lg">
             <p class="truncate px-3 pt-2 text-sm font-semibold">{{ auth()->user()->nama }}</p>
             <p class="truncate px-3 pb-2 text-xs text-muted">{{ auth()->user()->email }}</p>
-            <a href="{{ route('akun.password') }}" class="flex min-h-11 items-center rounded-[10px] border-t border-line px-3 text-[15px]">Ganti password</a>
+            <hr class="border-line">
+            <a href="{{ route('akun.password') }}" class="flex min-h-11 items-center rounded-[10px] px-3 text-[15px]">Ganti password</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="flex min-h-11 w-full cursor-pointer items-center rounded-[10px] px-3 text-left text-[15px] text-bad">Keluar</button>

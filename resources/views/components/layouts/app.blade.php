@@ -99,7 +99,7 @@
                 <div class="flex justify-center">
                     <button
                         type="button"
-                        class="-mt-3 grid size-16 cursor-pointer place-items-center rounded-full border-4 border-main bg-primary text-on-primary"
+                        class="-mt-2.5 grid size-15 cursor-pointer place-items-center rounded-full border-4 border-main bg-primary text-on-primary"
                         x-on:click="$dispatch('belum-tersedia', 'Pindai QR')"
                         aria-label="Pindai QR"
                     >

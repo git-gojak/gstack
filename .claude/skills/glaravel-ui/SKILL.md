@@ -50,7 +50,7 @@ Taruh di `<head>` sebelum CSS:
 </script>
 ```
 
-Tombol tema punya tiga pilihan: `light`, `dark`, `system` (hapus kunci `theme`).
+Tombol tema punya dua pilihan: `light` dan `dark` (sesuai `docs/desain`). Selama kunci `theme` belum ada, ikuti tema perangkat.
 
 ## Ikon Tabler
 Gunakan gaya **garis** (outline), bukan isi penuh.
@@ -73,7 +73,7 @@ composer require secondnetwork/blade-tabler-icons
 | Tambah / Ubah | `plus` / `pencil` |
 | Arsip / Aktifkan | `archive` / `archive-off` |
 | Cari / Muat ulang | `search` / `refresh` |
-| Terang / Gelap / Sistem | `sun` / `moon` / `device-laptop` |
+| Terang / Gelap | `sun` / `moon` |
 
 Tombol yang hanya berisi ikon wajib punya `aria-label`.
 

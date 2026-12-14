@@ -87,7 +87,7 @@ Kriteria terima: akun nonaktif tidak bisa masuk; semua route tulis menolak pengu
 - Riwayat **tidak bisa diubah atau dihapus**.
 
 ### F6. Tema dark & light (Tahap 1)
-- Tombol ganti tema di header: Terang, Gelap, Ikuti perangkat.
+- Tombol ganti tema di header: Terang dan Gelap (sesuai `docs/desain`). Sebelum dipilih, mengikuti tema perangkat.
 - Pilihan diingat per browser; tidak ada kedipan tema saat halaman dimuat.
 - Palet **Netral** (abu hangat, aksen hitam di Terang dan putih gading di Gelap). Warna hijau, kuning, merah hanya untuk status.
 - Ikon Tabler gaya **garis** (outline).

@@ -11,7 +11,10 @@ class DashboardTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('GLaravel')
-            ->assertSee('Belum ada data')
+            ->assertSee('Data contoh')
+            ->assertSee('Monitoring Jadwal')
+            ->assertSee('FIN-PC-03')
+            ->assertSee('Pindai QR')
             ->assertSee('Pilih tema');
     }
 }

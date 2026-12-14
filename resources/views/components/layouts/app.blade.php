@@ -74,9 +74,9 @@
                         </p>
                     </div>
                 </div>
-                <div class="flex shrink-0 items-center gap-3">
+                <div class="flex shrink-0 items-center gap-2 lg:gap-3">
                     <x-theme-toggle />
-                    <span class="hidden size-11 place-items-center rounded-full border border-line bg-panel text-[13px] font-bold lg:grid" title="Admin (contoh)">AD</span>
+                    <x-menu-akun />
                 </div>
             </header>
             <main class="px-4 pb-6 lg:px-7">

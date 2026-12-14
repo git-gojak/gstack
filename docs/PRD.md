@@ -43,7 +43,7 @@ GLaravel adalah penulisan ulang **GoJak TechOps** (aplikasi inventaris dan maint
 | Interaksi | JS manual | Alpine.js secukupnya |
 | Ikon | Sprite SVG sendiri | Tabler Icons (`secondnetwork/blade-tabler-icons`) |
 | Database | Neon PostgreSQL | Neon PostgreSQL, **project baru** |
-| Login | Neon Auth (JWT) | Auth bawaan Laravel (session) |
+| Login | Neon Auth (JWT) | Neon Auth (akun yang sudah ada), sesi Laravel di cookie |
 | PDF | jsPDF / print browser | `barryvdh/laravel-dompdf` |
 | Buat QR | qr-code-styling | `endroid/qr-code` |
 | Pindai QR | html5-qrcode (CDN) | html5-qrcode (dibundel Vite) |
@@ -58,6 +58,8 @@ Catatan hosting: filesystem container tidak permanen, jadi session dan cache dis
 - Ganti password (minimal 8 karakter) dan reset lewat email.
 - Hanya akun `role = Admin` dan `is_active = true`.
 - Pembatasan percobaan login (throttle).
+
+Keputusan pemilik: memakai Neon Auth project `gojak-next`, bukan auth bawaan Laravel, agar akun yang sudah ada bisa langsung dipakai. Password disimpan dan email reset dikirim oleh Neon; GLaravel hanya membaca `public.users` untuk memastikan role dan status aktif. "Ingat saya" berlaku 7 hari.
 
 Kriteria terima: akun nonaktif tidak bisa masuk; semua route tulis menolak pengunjung tanpa login.
 

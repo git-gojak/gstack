@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AturUmurSesi;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Vercel meneruskan HTTPS lewat proxy.
         $middleware->trustProxies(at: '*');
+        // "Ingat saya": umur sesi harus diatur sebelum sesi dimulai.
+        $middleware->web(prepend: [AturUmurSesi::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

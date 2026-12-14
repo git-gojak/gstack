@@ -50,8 +50,8 @@
         <x-card title="Monitoring Perangkat" subtitle="Komputer dan printer per unit" class="lg:order-1">
             <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 @foreach ($unit as $item)
-                    <div class="rounded-xl bg-input p-3.5">
-                        <p class="font-bold">{{ $item['nama'] }}</p>
+                    <div class="min-w-0 rounded-xl bg-input p-3.5">
+                        <p class="font-bold break-words">{{ $item['nama'] }}</p>
                         <div class="mt-2 flex gap-4 text-sm text-muted">
                             <span class="flex items-center gap-1.5">
                                 <x-tabler-device-desktop class="size-4" aria-hidden="true" />

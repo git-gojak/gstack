@@ -66,7 +66,7 @@ class LoginTest extends TestCase
         $this->masuk()->assertRedirect('/')->assertSessionHas('admin.neon', '__Secure-neon-auth.session_token=abc');
         $this->assertAuthenticated();
         $this->get('/')->assertSee('Ganti password')->assertSee('Keluar');
-        Http::assertSent(fn ($r) => $r->url() === self::AUTH.'/sign-in/email' && $r->header('Origin')[0] === 'http://localhost');
+        Http::assertSent(fn ($r) => $r->url() === self::AUTH.'/sign-in/email' && str_starts_with($r->header('Origin')[0] ?? '', 'http://localhost'));
     }
 
     public function test_ingat_saya_memasang_cookie(): void

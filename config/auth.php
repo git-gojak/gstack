@@ -39,8 +39,8 @@ return [
 
     'guards' => [
         'web' => [
-            'driver' => 'session',
-            'provider' => 'users',
+            // Akun Admin ada di Neon Auth (lihat AppServiceProvider).
+            'driver' => 'sesi-neon',
         ],
     ],
 

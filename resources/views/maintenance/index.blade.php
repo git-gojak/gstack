@@ -9,6 +9,17 @@
         </div>
     @else
         <section class="min-w-0 rounded-2xl border border-line bg-panel p-4 lg:p-5">
+            @if (session('pesan'))
+                <p class="mb-3 rounded-[10px] border border-line bg-input p-3 text-sm text-ok" role="status">{{ session('pesan') }}</p>
+            @endif
+
+            @auth
+                <a href="{{ route('maintenance.catat') }}" class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
+                    <x-tabler-plus class="size-5" aria-hidden="true" />
+                    Catat
+                </a>
+            @endauth
+
             <form id="cari-maintenance" method="GET" action="{{ route('maintenance') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
                 <label for="q" class="sr-only">Cari riwayat maintenance</label>
                 <input id="q" name="q" type="search" value="{{ $cari }}" maxlength="100" placeholder="Cari perangkat, serial, kegiatan, teknisi..." class="min-h-11 min-w-0 flex-1 basis-40 rounded-[10px] border border-line bg-input px-3 text-base text-ink">

@@ -22,19 +22,19 @@ class PrinterTest extends TestCase
         DB::statement('drop view if exists printers_public_data');
         Schema::dropIfExists('printers');
         Schema::create('printers', function (Blueprint $table) {
-            foreach (['serial', 'serial_public', 'unit', 'merek', 'model', 'tinta', 'ftp', 'status'] as $kolom) {
+            foreach (['id', 'serial', 'serial_public', 'unit', 'merek', 'model', 'tinta', 'ftp', 'status'] as $kolom) {
                 $table->string($kolom)->nullable();
             }
         });
-        DB::statement("create view printers_public_data as select serial_public as serial, unit, merek, model, tinta, ftp, status from printers where lower(status) <> 'arsip'");
+        DB::statement("create view printers_public_data as select id, serial_public as serial, unit, merek, model, tinta, ftp, status from printers where lower(status) <> 'arsip'");
 
         for ($i = 1; $i <= 12; $i++) {
             DB::table('printers')->insert([
-                'serial' => "SN-RAHASIA-$i", 'serial_public' => "********$i", 'unit' => "UNIT$i", 'merek' => 'Epson', 'model' => "L$i",
+                'id' => sprintf('00000000-0000-0000-0000-%012d', $i), 'serial' => "SN-RAHASIA-$i", 'serial_public' => "********$i", 'unit' => "UNIT$i", 'merek' => 'Epson', 'model' => "L$i",
                 'tinta' => '003', 'ftp' => sprintf('2021-%02d-15', $i), 'status' => 'Aktif',
             ]);
         }
-        DB::table('printers')->insert(['serial' => 'SN-ARSIP', 'serial_public' => '****', 'unit' => 'LAMA', 'merek' => 'HP', 'model' => 'X', 'tinta' => '664', 'ftp' => '2015-01-01', 'status' => 'Arsip']);
+        DB::table('printers')->insert(['id' => '00000000-0000-0000-0000-000000000099', 'serial' => 'SN-ARSIP', 'serial_public' => '****', 'unit' => 'LAMA', 'merek' => 'HP', 'model' => 'X', 'tinta' => '664', 'ftp' => '2015-01-01', 'status' => 'Arsip']);
 
         Schema::dropIfExists('users');
         Schema::create('users', function (Blueprint $table) {

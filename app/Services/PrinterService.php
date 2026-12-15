@@ -69,7 +69,7 @@ class PrinterService
                 return $admin && ! $semua ? $kueri->whereRaw("lower(coalesce(status, '')) <> 'arsip'") : $kueri;
             };
 
-            $kueri = $sumber($admin && $denganArsip)->select(['serial', 'unit', 'merek', 'model', 'tinta', 'ftp', 'status']);
+            $kueri = $sumber($admin && $denganArsip)->select(['id', 'serial', 'unit', 'merek', 'model', 'tinta', 'ftp', 'status']);
 
             if ($cari !== '') {
                 // Tanda % dan _ dari pengguna dicari sebagai huruf biasa.

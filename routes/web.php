@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KelolaKomputerController;
+use App\Http\Controllers\KelolaPrinterController;
 use App\Http\Controllers\KomputerController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\PrinterController;
@@ -37,6 +38,14 @@ Route::middleware(['auth', PastikanAdminAktif::class])->group(function () {
         Route::put('/{id}', 'update')->whereUuid('id')->name('komputer.perbarui');
         Route::post('/{id}/arsip', 'arsip')->whereUuid('id')->name('komputer.arsip');
         Route::post('/{id}/aktifkan', 'aktifkan')->whereUuid('id')->name('komputer.aktifkan');
+    });
+    Route::prefix('printer')->controller(KelolaPrinterController::class)->middleware('throttle:30,1')->group(function () {
+        Route::get('/tambah', 'create')->name('printer.tambah');
+        Route::post('/', 'store')->name('printer.simpan');
+        Route::get('/{id}/ubah', 'edit')->whereUuid('id')->name('printer.ubah');
+        Route::put('/{id}', 'update')->whereUuid('id')->name('printer.perbarui');
+        Route::post('/{id}/arsip', 'arsip')->whereUuid('id')->name('printer.arsip');
+        Route::post('/{id}/aktifkan', 'aktifkan')->whereUuid('id')->name('printer.aktifkan');
     });
     Route::get('/akun/password', [PasswordController::class, 'ubah'])->name('akun.password');
     Route::post('/akun/password', [PasswordController::class, 'simpan'])->middleware('throttle:reset');

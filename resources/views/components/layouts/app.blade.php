@@ -4,7 +4,7 @@
     // Halaman yang belum dibuat ditandai 'url' => null.
     $menu = [
         'dashboard' => ['label' => 'Dashboard', 'pendek' => 'Home', 'ikon' => 'layout-dashboard', 'url' => route('dashboard')],
-        'komputer' => ['label' => 'Komputer', 'pendek' => 'Komputer', 'ikon' => 'device-desktop', 'url' => null],
+        'komputer' => ['label' => 'Komputer', 'pendek' => 'Komputer', 'ikon' => 'device-desktop', 'url' => route('komputer')],
         'printer' => ['label' => 'Printer', 'pendek' => 'Printer', 'ikon' => 'printer', 'url' => null],
         'maintenance' => ['label' => 'Maintenance', 'pendek' => 'Maintenance', 'ikon' => 'tool', 'url' => route('maintenance')],
         'panduan' => ['label' => 'Panduan', 'pendek' => 'Panduan', 'ikon' => 'book', 'url' => null],

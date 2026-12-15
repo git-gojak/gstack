@@ -4,11 +4,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KomputerController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Middleware\PastikanAdminAktif;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', DashboardController::class)->name('dashboard');
+Route::get('/komputer', KomputerController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('komputer');
 Route::get('/maintenance', MaintenanceController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('maintenance');
 
 Route::middleware('guest')->group(function () {

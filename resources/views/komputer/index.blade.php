@@ -1,0 +1,146 @@
+@php($kolom = \App\Services\KomputerService::KOLOM)
+@php($waktu = function ($nilai) {
+    try {
+        return $nilai ? \Carbon\CarbonImmutable::parse($nilai)->setTimezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H.i') : '-';
+    } catch (\Throwable) {
+        return (string) $nilai;
+    }
+})
+
+<x-layouts.app title="Komputer" subtitle="Inventaris komputer" sumber="Database contoh">
+    @if ($galat)
+        <div class="rounded-2xl border border-line bg-panel p-6 text-center" role="alert">
+            <x-tabler-alert-circle class="mx-auto size-6 text-bad" aria-hidden="true" />
+            <p class="mt-2 font-semibold">Data gagal dimuat</p>
+            <p class="mt-1 text-sm text-muted">Coba muat ulang halaman sebentar lagi.</p>
+        </div>
+    @else
+        <section class="min-w-0 rounded-2xl border border-line bg-panel p-4 lg:p-5">
+            <form id="cari-komputer" method="GET" action="{{ route('komputer') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
+                <label for="q" class="sr-only">Cari komputer</label>
+                <input id="q" name="q" type="search" value="{{ $cari }}" maxlength="100" placeholder="Cari nama, merek, model, serial, pengguna..." class="min-h-11 min-w-0 flex-1 basis-40 rounded-[10px] border border-line bg-input px-3 text-base text-ink">
+                @if ($urut)
+                    <input type="hidden" name="urut" value="{{ $urut }}">
+                    <input type="hidden" name="arah" value="{{ $arah }}">
+                @endif
+                @if ($denganArsip)
+                    <input type="hidden" name="arsip" value="1">
+                @endif
+                <button type="submit" class="grid size-11 cursor-pointer place-items-center rounded-[10px] bg-primary text-on-primary" aria-label="Cari">
+                    <x-tabler-search class="size-5" aria-hidden="true" />
+                </button>
+                <a href="{{ request()->fullUrl() }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="Muat ulang data">
+                    <x-tabler-refresh class="size-5" aria-hidden="true" />
+                </a>
+            </form>
+
+            <p class="mt-3 mb-3 text-xs text-muted">
+                Total {{ $total }} komputer aktif · Diperbarui {{ $diperbarui }}
+                @if ($admin)
+                    <span class="mt-1 block">
+                        <a href="{{ route('komputer', array_filter(['q' => $cari, 'urut' => $urut, 'arah' => $urut ? $arah : null, 'per' => $per === '10' ? null : $per, 'arsip' => $denganArsip ? null : '1'])) }}" class="underline">
+                            {{ $denganArsip ? 'Sembunyikan arsip' : 'Tampilkan arsip' }}
+                        </a>
+                        ({{ $arsip }} diarsipkan)
+                    </span>
+                @else
+                    <span class="mt-1 block">Nama, serial, dan pengguna disamarkan. Masuk sebagai Admin untuk data lengkap.</span>
+                @endif
+            </p>
+
+            @if ($baris->isEmpty())
+                <x-empty-state>
+                    {{ $cari === '' ? 'Belum ada data komputer.' : 'Tidak ada komputer yang cocok dengan pencarian.' }}
+                </x-empty-state>
+            @else
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[820px] text-left text-sm">
+                        <thead class="border-b border-line text-xs text-muted">
+                            <tr>
+                                <th scope="col" class="p-2 font-semibold">No.</th>
+                                @foreach ($kolom as $kunci => $judul)
+                                    @php($aktif = $urut === $kunci)
+                                    {{-- Urutan bergantian: naik, turun, lalu kembali ke nama. --}}
+                                    @php($tujuan = array_filter([
+                                        'q' => $cari,
+                                        'per' => $per === '10' ? null : $per,
+                                        'arsip' => $denganArsip ? '1' : null,
+                                        'urut' => $aktif && $arah === 'turun' ? null : $kunci,
+                                        'arah' => ! $aktif ? 'naik' : ($arah === 'naik' ? 'turun' : null),
+                                    ]))
+                                    <th scope="col" class="font-semibold" @if ($aktif) aria-sort="{{ $arah === 'naik' ? 'ascending' : 'descending' }}" @endif>
+                                        <a href="{{ route('komputer', $tujuan) }}" @class(['flex min-h-11 items-center gap-1 p-2 whitespace-nowrap', 'text-ink' => $aktif])>
+                                            {{ $judul }}
+                                            <span aria-hidden="true">{{ ! $aktif ? '↕' : ($arah === 'naik' ? '↑' : '↓') }}</span>
+                                        </a>
+                                    </th>
+                                @endforeach
+                                <th scope="col" class="p-2 font-semibold">Detail</th>
+                            </tr>
+                        </thead>
+
+                        @foreach ($baris as $item)
+                            <tbody x-data="{ buka: false }" class="border-b border-line align-top">
+                                <tr>
+                                    <td class="p-2 text-muted">{{ $baris->firstItem() + $loop->index }}</td>
+                                    <td class="p-2 font-semibold">
+                                        {{ $item->komputer ?: '-' }}
+                                        @if (strtolower((string) $item->status) === 'arsip')
+                                            <span class="ml-1 rounded-md border border-line px-1.5 py-0.5 text-xs font-normal text-muted">Arsip</span>
+                                        @endif
+                                    </td>
+                                    <td class="p-2">{{ $item->merek ?: '-' }}</td>
+                                    <td class="p-2">{{ $item->model ?: '-' }}</td>
+                                    <td class="p-2 whitespace-nowrap">{{ $item->serial ?: '-' }}</td>
+                                    <td class="p-2">{{ $item->pengguna ?: '-' }}</td>
+                                    <td class="p-2">{{ $item->tahun ?: '-' }}</td>
+                                    <td class="p-2">
+                                        <button type="button" class="grid size-11 cursor-pointer place-items-center rounded-[10px] border border-line" x-on:click="buka = ! buka" x-bind:aria-expanded="buka" aria-label="Detail {{ $item->komputer }}">
+                                            <x-tabler-chevron-right class="size-4" aria-hidden="true" x-bind:class="buka && 'rotate-90'" />
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr x-show="buka" style="display: none">
+                                    <td></td>
+                                    <td colspan="7" class="pb-3">
+                                        <dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                                            @foreach (['CPU' => $item->cpu, 'Core' => $item->core, 'Thread' => $item->thread, 'RAM' => $item->ram, 'Storage' => $item->storage, 'GPU' => $item->gpu, 'OS' => $item->os, 'Scan terakhir' => $waktu($item->scan_terakhir), 'Perubahan' => $item->perubahan, 'Status' => $item->status] as $nama => $isi)
+                                                <div class="min-w-0">
+                                                    <dt class="text-xs text-muted">{{ $nama }}</dt>
+                                                    <dd class="break-words">{{ is_scalar($isi) && (string) $isi !== '' ? $isi : '-' }}</dd>
+                                                </div>
+                                            @endforeach
+                                        </dl>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        @endforeach
+                    </table>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                    <span>Menampilkan {{ $baris->firstItem() }}–{{ $baris->lastItem() }} dari {{ $baris->total() }}</span>
+                    <span class="ml-auto flex items-center gap-2">
+                        <label for="per">Baris</label>
+                        <select id="per" name="per" form="cari-komputer" x-data x-on:change="$el.form.submit()" class="min-h-11 rounded-[10px] border border-line bg-input px-2 text-base text-ink">
+                            @foreach (\App\Services\KomputerService::PER_HALAMAN as $pilihan)
+                                <option value="{{ $pilihan }}" @selected($per === $pilihan)>{{ $pilihan }}</option>
+                            @endforeach
+                        </select>
+                        @foreach ([['url' => $baris->previousPageUrl(), 'ikon' => 'chevron-left', 'label' => 'Halaman sebelumnya'], ['url' => $baris->nextPageUrl(), 'ikon' => 'chevron-right', 'label' => 'Halaman berikutnya']] as $tombol)
+                            @if ($tombol['url'])
+                                <a href="{{ $tombol['url'] }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="{{ $tombol['label'] }}">
+                                    <x-dynamic-component :component="'tabler-'.$tombol['ikon']" class="size-4" aria-hidden="true" />
+                                </a>
+                            @else
+                                <span class="grid size-11 place-items-center rounded-[10px] border border-line opacity-40" aria-hidden="true">
+                                    <x-dynamic-component :component="'tabler-'.$tombol['ikon']" class="size-4" />
+                                </span>
+                            @endif
+                        @endforeach
+                    </span>
+                </div>
+            @endif
+        </section>
+    @endif
+</x-layouts.app>

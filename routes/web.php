@@ -13,6 +13,7 @@ use App\Http\Middleware\PastikanAdminAktif;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', DashboardController::class)->name('dashboard');
+Route::view('/panduan', 'panduan.index')->name('panduan');
 Route::get('/komputer', KomputerController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('komputer');
 Route::get('/printer', PrinterController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('printer');
 Route::get('/maintenance', MaintenanceController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('maintenance');

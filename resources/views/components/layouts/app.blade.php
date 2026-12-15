@@ -7,7 +7,7 @@
         'komputer' => ['label' => 'Komputer', 'pendek' => 'Komputer', 'ikon' => 'device-desktop', 'url' => route('komputer')],
         'printer' => ['label' => 'Printer', 'pendek' => 'Printer', 'ikon' => 'printer', 'url' => route('printer')],
         'maintenance' => ['label' => 'Maintenance', 'pendek' => 'Maintenance', 'ikon' => 'tool', 'url' => route('maintenance')],
-        'panduan' => ['label' => 'Panduan', 'pendek' => 'Panduan', 'ikon' => 'book', 'url' => null],
+        'panduan' => ['label' => 'Panduan', 'pendek' => 'Panduan', 'ikon' => 'book', 'url' => route('panduan')],
     ];
     $bawah = ['dashboard', 'komputer', 'qr', 'printer', 'maintenance'];
 @endphp
@@ -81,6 +81,14 @@
             </header>
             <main class="px-4 pb-6 lg:px-7">
                 {{ $slot }}
+
+                {{-- Di HP tidak ada sidebar, jadi Panduan dibuka dari sini. --}}
+                <p class="mt-4 text-center lg:hidden">
+                    <a href="{{ route('panduan') }}" class="inline-flex min-h-11 items-center gap-2 text-sm text-muted underline">
+                        <x-tabler-book class="size-4" aria-hidden="true" />
+                        Panduan
+                    </a>
+                </p>
             </main>
         </div>
     </div>

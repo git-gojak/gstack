@@ -63,8 +63,8 @@
         </aside>
 
         <div class="min-w-0 flex-1 pb-24 lg:pb-0">
-            <header class="flex items-center justify-between gap-3 p-4 lg:px-7 lg:pt-5 lg:pb-4">
-                <div class="flex min-w-0 items-center gap-3">
+            <header class="flex items-center justify-between gap-2 p-4 lg:px-7 lg:pt-5 lg:pb-4">
+                <div class="flex min-w-0 items-center gap-2.5 lg:gap-3">
                     <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary font-bold text-on-primary lg:hidden">GL</span>
                     <div class="min-w-0">
                         <h1 class="truncate text-xl font-bold lg:text-[26px]">{{ $title }}</h1>

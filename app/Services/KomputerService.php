@@ -39,7 +39,7 @@ class KomputerService
                 return $admin && ! $semua ? $kueri->whereRaw("lower(coalesce(status, '')) <> 'arsip'") : $kueri;
             };
 
-            $kueri = $sumber($tampil)->select([...array_keys(self::KOLOM), 'cpu', 'core', 'thread', 'ram', 'storage', 'gpu', 'os', 'scan_terakhir', 'perubahan', 'status']);
+            $kueri = $sumber($tampil)->select(['id', ...array_keys(self::KOLOM), 'cpu', 'core', 'thread', 'ram', 'storage', 'gpu', 'os', 'scan_terakhir', 'perubahan', 'status']);
 
             if ($cari !== '') {
                 // Tanda % dan _ dari pengguna dicari sebagai huruf biasa.

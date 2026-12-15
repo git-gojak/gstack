@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KelolaKomputerController;
 use App\Http\Controllers\KomputerController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\PrinterController;
@@ -29,6 +30,14 @@ Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware
 Route::middleware(['auth', PastikanAdminAktif::class])->group(function () {
     Route::get('/maintenance/catat', [CatatMaintenanceController::class, 'create'])->name('maintenance.catat');
     Route::post('/maintenance/catat', [CatatMaintenanceController::class, 'store'])->middleware('throttle:20,1')->name('maintenance.simpan');
+    Route::prefix('komputer')->controller(KelolaKomputerController::class)->middleware('throttle:30,1')->group(function () {
+        Route::get('/tambah', 'create')->name('komputer.tambah');
+        Route::post('/', 'store')->name('komputer.simpan');
+        Route::get('/{id}/ubah', 'edit')->whereUuid('id')->name('komputer.ubah');
+        Route::put('/{id}', 'update')->whereUuid('id')->name('komputer.perbarui');
+        Route::post('/{id}/arsip', 'arsip')->whereUuid('id')->name('komputer.arsip');
+        Route::post('/{id}/aktifkan', 'aktifkan')->whereUuid('id')->name('komputer.aktifkan');
+    });
     Route::get('/akun/password', [PasswordController::class, 'ubah'])->name('akun.password');
     Route::post('/akun/password', [PasswordController::class, 'simpan'])->middleware('throttle:reset');
     Route::post('/logout', [LoginController::class, 'destroy'])->withoutMiddleware(PastikanAdminAktif::class)->name('logout');

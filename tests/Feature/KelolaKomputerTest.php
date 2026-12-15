@@ -30,10 +30,8 @@ class KelolaKomputerTest extends TestCase
             }
         });
         DB::statement("create view computers_public_data as select id, tahun, komputer_public as komputer, merek, model, serial_public as serial, cpu, core, thread, ram, storage, gpu, os, pengguna_public as pengguna, scan_terakhir, perubahan, status from computers where lower(status) <> 'arsip'");
-        DB::table('computers')->insert([
-            ['id' => self::AKTIF, 'komputer' => 'PC-SATU', 'komputer_public' => 'PC***SATU', 'serial' => 'SNK1', 'serial_public' => '****', 'merek' => 'Dell', 'pengguna' => 'BAA-Budi', 'pengguna_public' => 'BAA-****', 'status' => 'Aktif'],
-            ['id' => self::ARSIP, 'komputer' => 'PC-LAMA', 'komputer_public' => 'PC***LAMA', 'serial' => 'SNK9', 'serial_public' => '****', 'status' => 'Arsip'],
-        ]);
+        DB::table('computers')->insert(['id' => self::AKTIF, 'komputer' => 'PC-SATU', 'komputer_public' => 'PC***SATU', 'serial' => 'SNK1', 'serial_public' => '****', 'merek' => 'Dell', 'pengguna' => 'BAA-Budi', 'pengguna_public' => 'BAA-****', 'status' => 'Aktif']);
+        DB::table('computers')->insert(['id' => self::ARSIP, 'komputer' => 'PC-LAMA', 'komputer_public' => 'PC***LAMA', 'serial' => 'SNK9', 'serial_public' => '****', 'status' => 'Arsip']);
 
         Schema::dropIfExists('users');
         Schema::create('users', function (Blueprint $table) {

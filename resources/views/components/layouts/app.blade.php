@@ -6,7 +6,7 @@
         'dashboard' => ['label' => 'Dashboard', 'pendek' => 'Home', 'ikon' => 'layout-dashboard', 'url' => route('dashboard')],
         'komputer' => ['label' => 'Komputer', 'pendek' => 'Komputer', 'ikon' => 'device-desktop', 'url' => null],
         'printer' => ['label' => 'Printer', 'pendek' => 'Printer', 'ikon' => 'printer', 'url' => null],
-        'maintenance' => ['label' => 'Maintenance', 'pendek' => 'Maintenance', 'ikon' => 'tool', 'url' => null],
+        'maintenance' => ['label' => 'Maintenance', 'pendek' => 'Maintenance', 'ikon' => 'tool', 'url' => route('maintenance')],
         'panduan' => ['label' => 'Panduan', 'pendek' => 'Panduan', 'ikon' => 'book', 'url' => null],
     ];
     $bawah = ['dashboard', 'komputer', 'qr', 'printer', 'maintenance'];
@@ -63,8 +63,8 @@
         </aside>
 
         <div class="min-w-0 flex-1 pb-24 lg:pb-0">
-            <header class="flex items-center justify-between gap-3 p-4 lg:px-7 lg:pt-5 lg:pb-4">
-                <div class="flex min-w-0 items-center gap-3">
+            <header class="flex items-center justify-between gap-2 p-4 lg:px-7 lg:pt-5 lg:pb-4">
+                <div class="flex min-w-0 items-center gap-2.5 lg:gap-3">
                     <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary font-bold text-on-primary lg:hidden">GL</span>
                     <div class="min-w-0">
                         <h1 class="truncate text-xl font-bold lg:text-[26px]">{{ $title }}</h1>

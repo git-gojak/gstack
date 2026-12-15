@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Middleware\PastikanAdminAktif;
@@ -22,6 +23,8 @@ Route::get('/reset-password', [PasswordController::class, 'formReset'])->name('p
 Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:reset')->name('password.update');
 
 Route::middleware(['auth', PastikanAdminAktif::class])->group(function () {
+    Route::get('/maintenance/catat', [CatatMaintenanceController::class, 'create'])->name('maintenance.catat');
+    Route::post('/maintenance/catat', [CatatMaintenanceController::class, 'store'])->middleware('throttle:20,1')->name('maintenance.simpan');
     Route::get('/akun/password', [PasswordController::class, 'ubah'])->name('akun.password');
     Route::post('/akun/password', [PasswordController::class, 'simpan'])->middleware('throttle:reset');
     Route::post('/logout', [LoginController::class, 'destroy'])->withoutMiddleware(PastikanAdminAktif::class)->name('logout');

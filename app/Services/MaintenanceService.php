@@ -6,7 +6,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Riwayat maintenance. Hanya membaca database (riwayat tidak pernah diubah atau dihapus).
+ * Daftar riwayat maintenance. Kelas ini hanya membaca database.
  * Pengunjung membaca view yang sudah disamarkan, sehingga pencarian juga tidak bisa
  * mencocokkan nama atau serial asli.
  */

@@ -71,7 +71,7 @@
                         <tr class="border-b border-line align-top">
                             <td class="p-2 text-muted">{{ $baris->firstItem() + $loop->index }}</td>
                             <td class="p-2 whitespace-nowrap">{{ $item->tanggal ? \Carbon\CarbonImmutable::parse($item->tanggal)->locale('id')->translatedFormat('j M Y') : '-' }}</td>
-                            <td class="p-2">{{ $item->jenis_aset ?: '-' }}</td>
+                            <td class="p-2 capitalize">{{ $item->jenis_aset ?: '-' }}</td>
                             <td class="p-2 font-semibold">{{ $item->nama_aset ?: '-' }}</td>
                             <td class="p-2 whitespace-nowrap">{{ $item->serial ?: '-' }}</td>
                             <td class="p-2">{{ $item->kegiatan ?: '-' }}</td>

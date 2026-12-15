@@ -16,6 +16,17 @@
         </div>
     @else
         <section class="min-w-0 rounded-2xl border border-line bg-panel p-4 lg:p-5">
+            @if (session('pesan'))
+                <p class="mb-3 rounded-[10px] border border-line bg-input p-3 text-sm text-ok" role="status">{{ session('pesan') }}</p>
+            @endif
+
+            @auth
+                <a href="{{ route('komputer.tambah') }}" class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
+                    <x-tabler-plus class="size-5" aria-hidden="true" />
+                    Tambah
+                </a>
+            @endauth
+
             <form id="cari-komputer" method="GET" action="{{ route('komputer') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
                 <label for="q" class="sr-only">Cari komputer</label>
                 <input id="q" name="q" type="search" value="{{ $cari }}" maxlength="100" placeholder="Cari nama, merek, model, serial, pengguna..." class="min-h-11 min-w-0 flex-1 basis-40 rounded-[10px] border border-line bg-input px-3 text-base text-ink">
@@ -54,7 +65,7 @@
                 </x-empty-state>
             @else
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[820px] text-left text-sm">
+                    <table class="w-full min-w-[900px] text-left text-sm">
                         <thead class="border-b border-line text-xs text-muted">
                             <tr>
                                 <th scope="col" class="p-2 font-semibold">No.</th>
@@ -76,6 +87,9 @@
                                     </th>
                                 @endforeach
                                 <th scope="col" class="p-2 font-semibold">Detail</th>
+                                @if ($admin)
+                                    <th scope="col" class="p-2 font-semibold">Aksi</th>
+                                @endif
                             </tr>
                         </thead>
 
@@ -99,10 +113,34 @@
                                             <x-tabler-chevron-right class="size-4" aria-hidden="true" x-bind:class="buka && 'rotate-90'" />
                                         </button>
                                     </td>
+                                    @if ($admin)
+                                        <td class="p-2">
+                                            <span class="flex gap-1">
+                                                @if (strtolower((string) $item->status) === 'arsip')
+                                                    <form method="POST" action="{{ route('komputer.aktifkan', $item->id) }}" x-data x-on:submit="if (! confirm(@js('Aktifkan lagi '.$item->komputer.'?'))) $event.preventDefault()">
+                                                        @csrf
+                                                        <button type="submit" class="grid size-11 cursor-pointer place-items-center rounded-[10px] border border-line" aria-label="Aktifkan lagi {{ $item->komputer }}" title="Aktifkan lagi">
+                                                            <x-tabler-archive-off class="size-4" aria-hidden="true" />
+                                                        </button>
+                                                    </form>
+                                                @else
+                                                    <a href="{{ route('komputer.ubah', $item->id) }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="Ubah {{ $item->komputer }}" title="Ubah">
+                                                        <x-tabler-pencil class="size-4" aria-hidden="true" />
+                                                    </a>
+                                                    <form method="POST" action="{{ route('komputer.arsip', $item->id) }}" x-data x-on:submit="if (! confirm(@js('Arsipkan '.$item->komputer.'?'))) $event.preventDefault()">
+                                                        @csrf
+                                                        <button type="submit" class="grid size-11 cursor-pointer place-items-center rounded-[10px] border border-line" aria-label="Arsipkan {{ $item->komputer }}" title="Arsipkan">
+                                                            <x-tabler-archive class="size-4" aria-hidden="true" />
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                            </span>
+                                        </td>
+                                    @endif
                                 </tr>
                                 <tr x-show="buka" style="display: none">
                                     <td></td>
-                                    <td colspan="7" class="pb-3">
+                                    <td colspan="{{ $admin ? 8 : 7 }}" class="pb-3">
                                         <dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
                                             @foreach (['CPU' => $item->cpu, 'Core' => $item->core, 'Thread' => $item->thread, 'RAM' => $item->ram, 'Storage' => $item->storage, 'GPU' => $item->gpu, 'OS' => $item->os, 'Scan terakhir' => $waktu($item->scan_terakhir), 'Perubahan' => $item->perubahan, 'Status' => $item->status] as $nama => $isi)
                                                 <div class="min-w-0">

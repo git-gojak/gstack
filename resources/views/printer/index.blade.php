@@ -8,6 +8,17 @@
         </div>
     @else
         <section class="min-w-0 rounded-2xl border border-line bg-panel p-4 lg:p-5">
+            @if (session('pesan'))
+                <p class="mb-3 rounded-[10px] border border-line bg-input p-3 text-sm text-ok" role="status">{{ session('pesan') }}</p>
+            @endif
+
+            @auth
+                <a href="{{ route('printer.tambah') }}" class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
+                    <x-tabler-plus class="size-5" aria-hidden="true" />
+                    Tambah
+                </a>
+            @endauth
+
             <form id="cari-printer" method="GET" action="{{ route('printer') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
                 <label for="q" class="sr-only">Cari printer</label>
                 <input id="q" name="q" type="search" value="{{ $cari }}" maxlength="100" placeholder="Cari serial, unit, merek, model, tinta..." class="min-h-11 min-w-0 flex-1 basis-40 rounded-[10px] border border-line bg-input px-3 text-base text-ink">
@@ -46,7 +57,7 @@
                 </x-empty-state>
             @else
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[760px] text-left text-sm">
+                    <table class="w-full min-w-[860px] text-left text-sm">
                         <thead class="border-b border-line text-xs text-muted">
                             <tr>
                                 <th scope="col" class="p-2 font-semibold">No.</th>
@@ -67,6 +78,9 @@
                                         </a>
                                     </th>
                                 @endforeach
+                                @if ($admin)
+                                    <th scope="col" class="p-2 font-semibold">Aksi</th>
+                                @endif
                             </tr>
                         </thead>
 
@@ -86,6 +100,30 @@
                                     <td class="p-2">{{ $item->tinta ?: '-' }}</td>
                                     <td class="p-2 whitespace-nowrap">{{ $item->ftp ? \Carbon\CarbonImmutable::parse($item->ftp)->locale('id')->translatedFormat('j M Y') : '-' }}</td>
                                     <td class="p-2 whitespace-nowrap">{{ \App\Services\PrinterService::masaPakai($item->ftp, $hariIni) }}</td>
+                                    @if ($admin)
+                                        <td class="p-2">
+                                            <span class="flex gap-1">
+                                                @if (strtolower((string) $item->status) === 'arsip')
+                                                    <form method="POST" action="{{ route('printer.aktifkan', $item->id) }}" x-data x-on:submit="if (! confirm(@js('Aktifkan lagi printer '.$item->serial.'?'))) $event.preventDefault()">
+                                                        @csrf
+                                                        <button type="submit" class="grid size-11 cursor-pointer place-items-center rounded-[10px] border border-line" aria-label="Aktifkan lagi printer {{ $item->serial }}" title="Aktifkan lagi">
+                                                            <x-tabler-archive-off class="size-4" aria-hidden="true" />
+                                                        </button>
+                                                    </form>
+                                                @else
+                                                    <a href="{{ route('printer.ubah', $item->id) }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="Ubah printer {{ $item->serial }}" title="Ubah">
+                                                        <x-tabler-pencil class="size-4" aria-hidden="true" />
+                                                    </a>
+                                                    <form method="POST" action="{{ route('printer.arsip', $item->id) }}" x-data x-on:submit="if (! confirm(@js('Arsipkan printer '.$item->serial.'?'))) $event.preventDefault()">
+                                                        @csrf
+                                                        <button type="submit" class="grid size-11 cursor-pointer place-items-center rounded-[10px] border border-line" aria-label="Arsipkan printer {{ $item->serial }}" title="Arsipkan">
+                                                            <x-tabler-archive class="size-4" aria-hidden="true" />
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                            </span>
+                                        </td>
+                                    @endif
                                 </tr>
                             @endforeach
                         </tbody>

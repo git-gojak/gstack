@@ -20,20 +20,21 @@ class KomputerTest extends TestCase
         DB::statement('drop view if exists computers_public_data');
         Schema::dropIfExists('computers');
         Schema::create('computers', function (Blueprint $table) {
+            $table->string('id')->nullable();
             $table->integer('tahun')->nullable();
             foreach (['komputer', 'komputer_public', 'merek', 'model', 'serial', 'serial_public', 'cpu', 'core', 'thread', 'ram', 'storage', 'gpu', 'os', 'pengguna', 'pengguna_public', 'scan_terakhir', 'perubahan', 'status'] as $kolom) {
                 $table->string($kolom)->nullable();
             }
         });
-        DB::statement("create view computers_public_data as select tahun, komputer_public as komputer, merek, model, serial_public as serial, cpu, core, thread, ram, storage, gpu, os, pengguna_public as pengguna, scan_terakhir, perubahan, status from computers where lower(status) <> 'arsip'");
+        DB::statement("create view computers_public_data as select id, tahun, komputer_public as komputer, merek, model, serial_public as serial, cpu, core, thread, ram, storage, gpu, os, pengguna_public as pengguna, scan_terakhir, perubahan, status from computers where lower(status) <> 'arsip'");
 
         for ($i = 1; $i <= 12; $i++) {
             DB::table('computers')->insert([
-                'tahun' => 2020 + $i % 5, 'komputer' => "PC-ASLI-$i", 'komputer_public' => "PC****$i", 'merek' => 'Dell', 'model' => "Model $i",
+                'id' => sprintf('00000000-0000-0000-0000-%012d', $i), 'tahun' => 2020 + $i % 5, 'komputer' => "PC-ASLI-$i", 'komputer_public' => "PC****$i", 'merek' => 'Dell', 'model' => "Model $i",
                 'serial' => "SN-RAHASIA-$i", 'serial_public' => "********$i", 'cpu' => "CPU $i", 'pengguna' => "BAA-Budi$i", 'pengguna_public' => 'BAA-*****', 'status' => 'Aktif',
             ]);
         }
-        DB::table('computers')->insert(['komputer' => 'PC-ARSIP', 'komputer_public' => 'PC****', 'merek' => 'HP', 'model' => 'Lama', 'serial' => 'SN-ARSIP', 'serial_public' => '****', 'pengguna' => 'X-Y', 'pengguna_public' => 'X-*', 'status' => 'Arsip']);
+        DB::table('computers')->insert(['id' => '00000000-0000-0000-0000-000000000099', 'komputer' => 'PC-ARSIP', 'komputer_public' => 'PC****', 'merek' => 'HP', 'model' => 'Lama', 'serial' => 'SN-ARSIP', 'serial_public' => '****', 'pengguna' => 'X-Y', 'pengguna_public' => 'X-*', 'status' => 'Arsip']);
 
         Schema::dropIfExists('users');
         Schema::create('users', function (Blueprint $table) {

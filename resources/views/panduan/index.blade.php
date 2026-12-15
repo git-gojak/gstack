@@ -163,7 +163,7 @@
             </details>
             <details class="group border-b border-line last:border-b-0">
                 <summary class="flex min-h-11 cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden">
-                    <x-tabler-key-round class="size-5 shrink-0 text-muted" aria-hidden="true" />
+                    <x-tabler-key class="size-5 shrink-0 text-muted" aria-hidden="true" />
                     <h3 class="min-w-0 flex-1 text-[15px] font-semibold">9. Mengganti Password</h3>
                     <x-tabler-chevron-right class="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" aria-hidden="true" />
                 </summary>

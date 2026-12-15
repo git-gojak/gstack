@@ -67,6 +67,8 @@ class MaintenanceTest extends TestCase
             ->assertOk()
             ->assertSee('Total 12')
             ->assertSee('Menampilkan 1–10 dari 12')
+            // Pilihan jumlah baris ada di bawah tabel, tetap terhubung ke form pencarian.
+            ->assertSeeInOrder(['</table>', 'form="cari-maintenance"'], false)
             ->assertSeeInOrder(['Catatan nomor 12', 'Catatan nomor 3'])
             ->assertSee('PC**12')
             ->assertDontSee('PC-ASLI')

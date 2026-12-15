@@ -9,7 +9,7 @@
         </div>
     @else
         <section class="min-w-0 rounded-2xl border border-line bg-panel p-4 lg:p-5">
-            <form method="GET" action="{{ route('maintenance') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
+            <form id="cari-maintenance" method="GET" action="{{ route('maintenance') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
                 <label for="q" class="sr-only">Cari riwayat maintenance</label>
                 <input id="q" name="q" type="search" value="{{ $cari }}" maxlength="100" placeholder="Cari perangkat, serial, kegiatan, teknisi..." class="min-h-11 min-w-0 flex-1 basis-40 rounded-[10px] border border-line bg-input px-3 text-base text-ink">
                 @if ($urut)
@@ -22,14 +22,6 @@
                 <a href="{{ request()->fullUrl() }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="Muat ulang data">
                     <x-tabler-refresh class="size-5" aria-hidden="true" />
                 </a>
-                <label class="flex items-center gap-2 text-xs text-muted">
-                    Baris
-                    <select name="per" x-on:change="$el.form.submit()" class="min-h-11 rounded-[10px] border border-line bg-input px-2 text-base text-ink">
-                        @foreach (\App\Services\MaintenanceService::PER_HALAMAN as $pilihan)
-                            <option value="{{ $pilihan }}" @selected($per === $pilihan)>{{ $pilihan }}</option>
-                        @endforeach
-                    </select>
-                </label>
             </form>
 
             <p class="mt-3 mb-3 text-xs text-muted">
@@ -87,9 +79,16 @@
                     @endforeach
                 </x-table>
 
-                <div class="mt-3 flex items-center justify-between gap-2 text-xs text-muted">
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                     <span>Menampilkan {{ $baris->firstItem() }}–{{ $baris->lastItem() }} dari {{ $baris->total() }}</span>
-                    <span class="flex gap-2">
+                    <span class="ml-auto flex items-center gap-2">
+                        {{-- Ikut terkirim bersama pencarian lewat atribut form. --}}
+                        <label for="per">Baris</label>
+                        <select id="per" name="per" form="cari-maintenance" x-data x-on:change="$el.form.submit()" class="min-h-11 rounded-[10px] border border-line bg-input px-2 text-base text-ink">
+                            @foreach (\App\Services\MaintenanceService::PER_HALAMAN as $pilihan)
+                                <option value="{{ $pilihan }}" @selected($per === $pilihan)>{{ $pilihan }}</option>
+                            @endforeach
+                        </select>
                         @foreach ([['url' => $baris->previousPageUrl(), 'ikon' => 'chevron-left', 'label' => 'Halaman sebelumnya'], ['url' => $baris->nextPageUrl(), 'ikon' => 'chevron-right', 'label' => 'Halaman berikutnya']] as $tombol)
                             @if ($tombol['url'])
                                 <a href="{{ $tombol['url'] }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="{{ $tombol['label'] }}">

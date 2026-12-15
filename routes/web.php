@@ -9,6 +9,7 @@ use App\Http\Controllers\KelolaPrinterController;
 use App\Http\Controllers\KomputerController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\PrinterController;
+use App\Http\Controllers\QrController;
 use App\Http\Middleware\PastikanAdminAktif;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +49,8 @@ Route::middleware(['auth', PastikanAdminAktif::class])->group(function () {
         Route::post('/{id}/arsip', 'arsip')->whereUuid('id')->name('printer.arsip');
         Route::post('/{id}/aktifkan', 'aktifkan')->whereUuid('id')->name('printer.aktifkan');
     });
+    Route::post('/qr/cetak', [QrController::class, 'cetak'])->middleware('throttle:10,1')->name('qr.cetak');
+
     Route::get('/akun/password', [PasswordController::class, 'ubah'])->name('akun.password');
     Route::post('/akun/password', [PasswordController::class, 'simpan'])->middleware('throttle:reset');
     Route::post('/logout', [LoginController::class, 'destroy'])->withoutMiddleware(PastikanAdminAktif::class)->name('logout');

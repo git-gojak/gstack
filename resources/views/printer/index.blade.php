@@ -13,10 +13,20 @@
             @endif
 
             @auth
-                <a href="{{ route('printer.tambah') }}" class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
-                    <x-tabler-plus class="size-5" aria-hidden="true" />
-                    Tambah
-                </a>
+                <form id="form-qr-printer" method="POST" action="{{ route('qr.cetak') }}" target="_blank" class="contents">
+                    @csrf
+                    <input type="hidden" name="jenis" value="printer">
+                </form>
+                <div class="mb-3 flex flex-wrap gap-2">
+                    <a href="{{ route('printer.tambah') }}" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary">
+                        <x-tabler-plus class="size-5" aria-hidden="true" />
+                        Tambah
+                    </a>
+                    <button type="submit" form="form-qr-printer" x-data x-on:click="if (! document.querySelector('[form=form-qr-printer][type=checkbox]:checked')) { $event.preventDefault(); alert('Pilih minimal satu printer untuk dicetak QR-nya.') }" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+                        <x-tabler-qrcode class="size-5" aria-hidden="true" />
+                        Cetak QR
+                    </button>
+                </div>
             @endauth
 
             <form id="cari-printer" method="GET" action="{{ route('printer') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
@@ -60,6 +70,11 @@
                     <table class="w-full min-w-[860px] text-left text-sm">
                         <thead class="border-b border-line text-xs text-muted">
                             <tr>
+                                @if ($admin)
+                                    <th scope="col" class="p-2 font-semibold">
+                                        <input type="checkbox" class="size-5" aria-label="Pilih semua printer di halaman ini" x-data x-on:change="$el.closest('table').querySelectorAll('[data-qr-cb]').forEach(c => c.checked = $el.checked)">
+                                    </th>
+                                @endif
                                 <th scope="col" class="p-2 font-semibold">No.</th>
                                 @foreach ($kolom as $kunci => $judul)
                                     @php($aktif = $urut === $kunci)
@@ -87,6 +102,13 @@
                         <tbody>
                             @foreach ($baris as $item)
                                 <tr class="border-b border-line align-top">
+                                    @if ($admin)
+                                        <td class="p-2">
+                                            @if (strtolower((string) $item->status) !== 'arsip')
+                                                <input type="checkbox" class="size-5" name="id[]" value="{{ $item->id }}" form="form-qr-printer" data-qr-cb aria-label="Pilih printer {{ $item->unit }} untuk cetak QR">
+                                            @endif
+                                        </td>
+                                    @endif
                                     <td class="p-2 text-muted">{{ $baris->firstItem() + $loop->index }}</td>
                                     <td class="p-2 whitespace-nowrap">
                                         {{ $item->serial ?: '-' }}

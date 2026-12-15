@@ -21,10 +21,20 @@
             @endif
 
             @auth
-                <a href="{{ route('komputer.tambah') }}" class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
-                    <x-tabler-plus class="size-5" aria-hidden="true" />
-                    Tambah
-                </a>
+                <form id="form-qr-komputer" method="POST" action="{{ route('qr.cetak') }}" target="_blank" class="contents">
+                    @csrf
+                    <input type="hidden" name="jenis" value="komputer">
+                </form>
+                <div class="mb-3 flex flex-wrap gap-2">
+                    <a href="{{ route('komputer.tambah') }}" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary">
+                        <x-tabler-plus class="size-5" aria-hidden="true" />
+                        Tambah
+                    </a>
+                    <button type="submit" form="form-qr-komputer" x-data x-on:click="if (! document.querySelector('[form=form-qr-komputer][type=checkbox]:checked')) { $event.preventDefault(); alert('Pilih minimal satu komputer untuk dicetak QR-nya.') }" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+                        <x-tabler-qrcode class="size-5" aria-hidden="true" />
+                        Cetak QR
+                    </button>
+                </div>
             @endauth
 
             <form id="cari-komputer" method="GET" action="{{ route('komputer') }}" role="search" x-data class="flex flex-wrap items-center gap-2">
@@ -68,6 +78,11 @@
                     <table class="w-full min-w-[900px] text-left text-sm">
                         <thead class="border-b border-line text-xs text-muted">
                             <tr>
+                                @if ($admin)
+                                    <th scope="col" class="p-2 font-semibold">
+                                        <input type="checkbox" class="size-5" aria-label="Pilih semua komputer di halaman ini" x-data x-on:change="$el.closest('table').querySelectorAll('[data-qr-cb]').forEach(c => c.checked = $el.checked)">
+                                    </th>
+                                @endif
                                 <th scope="col" class="p-2 font-semibold">No.</th>
                                 @foreach ($kolom as $kunci => $judul)
                                     @php($aktif = $urut === $kunci)
@@ -96,6 +111,13 @@
                         @foreach ($baris as $item)
                             <tbody x-data="{ buka: false }" class="border-b border-line align-top">
                                 <tr>
+                                    @if ($admin)
+                                        <td class="p-2">
+                                            @if (strtolower((string) $item->status) !== 'arsip')
+                                                <input type="checkbox" class="size-5" name="id[]" value="{{ $item->id }}" form="form-qr-komputer" data-qr-cb aria-label="Pilih {{ $item->komputer }} untuk cetak QR">
+                                            @endif
+                                        </td>
+                                    @endif
                                     <td class="p-2 text-muted">{{ $baris->firstItem() + $loop->index }}</td>
                                     <td class="p-2 font-semibold">
                                         {{ $item->komputer ?: '-' }}
@@ -139,6 +161,9 @@
                                     @endif
                                 </tr>
                                 <tr x-show="buka" style="display: none">
+                                    @if ($admin)
+                                        <td></td>
+                                    @endif
                                     <td></td>
                                     <td colspan="{{ $admin ? 8 : 7 }}" class="pb-3">
                                         <dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">

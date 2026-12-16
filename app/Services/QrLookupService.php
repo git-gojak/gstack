@@ -29,7 +29,7 @@ class QrLookupService
         }
 
         foreach (self::JENIS as $jenis => [$tabel, $tabelPublik, $kolomNama, $kolomId]) {
-            $pokok = DB::table($tabel)->whereRaw('lower(btrim(serial)) = ?', [mb_strtolower($serial)])->first();
+            $pokok = DB::table($tabel)->whereRaw('lower(trim(serial)) = ?', [mb_strtolower($serial)])->first();
             if (! $pokok) {
                 continue;
             }

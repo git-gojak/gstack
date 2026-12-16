@@ -18,6 +18,8 @@ Route::view('/panduan', 'panduan.index')->name('panduan');
 Route::get('/komputer', KomputerController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('komputer');
 Route::get('/printer', PrinterController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('printer');
 Route::get('/maintenance', MaintenanceController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('maintenance');
+Route::get('/qr', [QrController::class, 'pindai'])->middleware(PastikanAdminAktif::class.':opsional')->name('qr.pindai');
+Route::get('/qr/{serial}', [QrController::class, 'info'])->middleware([PastikanAdminAktif::class.':opsional', 'throttle:30,1'])->name('qr.info');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

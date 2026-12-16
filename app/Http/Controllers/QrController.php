@@ -2,18 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\QrLookupService;
 use App\Services\QrStickerService;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 
 /**
- * Cetak stiker QR A4 untuk komputer/printer terpilih (PRD F7, Tahap 2).
- * Hanya membaca database; tidak ada perubahan data.
+ * QR (PRD F7, Tahap 2): cetak stiker PDF, halaman pindai kamera, dan hasil pindai.
+ * Hanya membaca database; tidak ada perubahan data di controller ini.
  */
 class QrController extends Controller
 {
-    public function __construct(private QrStickerService $qr) {}
+    public function __construct(private QrStickerService $qr, private QrLookupService $lookup) {}
+
+    public function pindai(): View
+    {
+        return view('qr.pindai');
+    }
+
+    public function info(Request $request, string $serial): View
+    {
+        $admin = $request->user() !== null;
+        $hasil = $this->lookup->cari($serial, $admin);
+
+        return view('qr.info', [
+            'admin' => $admin,
+            'hasil' => $hasil,
+        ]);
+    }
 
     public function cetak(Request $request): Response
     {

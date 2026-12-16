@@ -75,6 +75,9 @@
                     </div>
                 </div>
                 <div class="flex shrink-0 items-center gap-2 lg:gap-3">
+                    <a href="{{ route('qr.pindai') }}" class="hidden size-11 place-items-center rounded-[10px] border border-line lg:grid" aria-label="Pindai QR">
+                        <x-tabler-qrcode class="size-5" aria-hidden="true" />
+                    </a>
                     <x-theme-toggle />
                     <x-menu-akun />
                 </div>
@@ -105,14 +108,13 @@
         @foreach ($bawah as $kunci)
             @if ($kunci === 'qr')
                 <div class="flex justify-center">
-                    <button
-                        type="button"
-                        class="-mt-2.5 grid size-15 cursor-pointer place-items-center rounded-full border-4 border-main bg-primary text-on-primary"
-                        x-on:click="$dispatch('belum-tersedia', 'Pindai QR')"
+                    <a
+                        href="{{ route('qr.pindai') }}"
+                        class="-mt-2.5 grid size-15 place-items-center rounded-full border-4 border-main bg-primary text-on-primary"
                         aria-label="Pindai QR"
                     >
                         <x-tabler-qrcode class="size-6" aria-hidden="true" />
-                    </button>
+                    </a>
                 </div>
             @else
                 @php($item = $menu[$kunci])

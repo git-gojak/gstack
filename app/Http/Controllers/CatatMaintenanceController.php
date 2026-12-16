@@ -16,7 +16,7 @@ class CatatMaintenanceController extends Controller
 {
     public function __construct(private CatatMaintenanceService $catat) {}
 
-    public function create(): View
+    public function create(Request $request): View
     {
         try {
             $perangkat = $this->catat->perangkat();
@@ -25,9 +25,16 @@ class CatatMaintenanceController extends Controller
             $perangkat = null;
         }
 
+        // Datang dari pindai QR (PRD F7): perangkat sudah terpilih, dan setelah
+        // disimpan kembali ke halaman pindai, bukan ke daftar riwayat.
+        $pilih = (string) $request->query('pilih', '');
+        $dariQr = $request->boolean('dari_qr') || $pilih !== '';
+
         return view('maintenance.catat', [
             'perangkat' => $perangkat,
             'hariIni' => CarbonImmutable::now('Asia/Jakarta')->toDateString(),
+            'terpilih' => $pilih !== '' ? $pilih : null,
+            'dariQr' => $dariQr,
         ]);
     }
 
@@ -50,6 +57,7 @@ class CatatMaintenanceController extends Controller
             'keterangan.max' => 'Keterangan paling panjang 500 huruf.',
             'kondisi.*' => 'Pilih kondisi perangkat.',
         ]);
+        $dariQr = $request->boolean('dari_qr');
 
         try {
             $hasil = $this->catat->simpan($request->user()->id, $isian);
@@ -66,6 +74,7 @@ class CatatMaintenanceController extends Controller
             $pesan .= ' Jadwal berikutnya '.CarbonImmutable::parse($hasil['jadwal'])->locale('id')->translatedFormat('j M Y').'.';
         }
 
-        return redirect()->route('maintenance')->with('pesan', $pesan);
+        // Setelah dicatat lewat pindai QR, kamera dibuka lagi (PRD F7) alih-alih ke daftar riwayat.
+        return redirect()->route($dariQr ? 'qr.pindai' : 'maintenance')->with('pesan', $pesan);
     }
 }

@@ -21,6 +21,11 @@
                 x-on:pageshow.window="mengirim = false"
             >
                 @csrf
+                <input type="hidden" name="dari_qr" value="{{ $dariQr ? '1' : '0' }}">
+
+                @if ($dariQr)
+                    <p class="rounded-[10px] border border-line bg-input p-3 text-sm" role="status">Perangkat dari pindai QR sudah dipilih di bawah.</p>
+                @endif
 
                 <fieldset>
                     <legend class="mb-1.5 text-sm font-semibold">Perangkat</legend>
@@ -29,7 +34,7 @@
                     <div class="mt-2 max-h-60 overflow-y-auto rounded-[10px] border border-line">
                         @forelse ($perangkat as $p)
                             <label class="flex min-h-11 cursor-pointer items-center gap-3 border-b border-line px-3 py-2 has-checked:bg-line" data-teks="{{ mb_strtolower($p['jenis'].' '.$p['nama'].' '.$p['rincian'].' '.$p['serial']) }}" x-show="$el.dataset.teks.includes(cari.trim().toLowerCase())">
-                                <input type="radio" name="perangkat" value="{{ $p['kunci'] }}" class="size-4 shrink-0 accent-(--primary)" @checked(old('perangkat') === $p['kunci'])>
+                                <input type="radio" name="perangkat" value="{{ $p['kunci'] }}" class="size-4 shrink-0 accent-(--primary)" @checked(old('perangkat', $terpilih) === $p['kunci'])>
                                 <span class="min-w-0">
                                     <span class="block text-sm font-semibold break-words">{{ $p['nama'] ?: '-' }}</span>
                                     <span class="block text-xs break-words text-muted">{{ $p['jenis'] }} · {{ $p['rincian'] ?: '-' }} · {{ $p['serial'] ?: '-' }}</span>
@@ -64,7 +69,7 @@
 
                 <div class="flex flex-col gap-2">
                     <x-button x-bind:disabled="mengirim">Simpan</x-button>
-                    <a href="{{ route('maintenance') }}" class="flex min-h-11 items-center justify-center text-sm underline">Batal</a>
+                    <a href="{{ $dariQr ? route('qr.pindai') : route('maintenance') }}" class="flex min-h-11 items-center justify-center text-sm underline">Batal</a>
                 </div>
             </form>
         @endif

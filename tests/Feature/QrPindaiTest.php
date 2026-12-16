@@ -107,7 +107,7 @@ class QrPindaiTest extends TestCase
 
     public function test_pencarian_tidak_peka_huruf_besar_kecil_dan_spasi(): void
     {
-        $this->get('/qr/'.urlencode('  snk1  '))->assertOk()->assertSee('PC***SATU');
+        $this->get('/qr/'.rawurlencode('  snk1  '))->assertOk()->assertSee('PC***SATU');
     }
 
     public function test_printer_ditemukan(): void

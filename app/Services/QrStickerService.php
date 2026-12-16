@@ -77,6 +77,6 @@ class QrStickerService
             margin: $margin,
         );
 
-        return (new PngWriter())->write($qrCode)->getDataUri();
+        return (new PngWriter)->write($qrCode)->getDataUri();
     }
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class QrPindaiTest extends TestCase
@@ -62,7 +63,7 @@ class QrPindaiTest extends TestCase
                 $table->string($kolom)->nullable();
             }
         });
-        DB::statement("create view maintenance_public_data as select tanggal, jenis_aset, nama_aset_public as nama_aset, serial_public as serial, computer_id, printer_id, kegiatan, kondisi, keterangan, teknisi, jadwal, created_at from maintenance");
+        DB::statement('create view maintenance_public_data as select tanggal, jenis_aset, nama_aset_public as nama_aset, serial_public as serial, computer_id, printer_id, kegiatan, kondisi, keterangan, teknisi, jadwal, created_at from maintenance');
         DB::table('maintenance')->insert([
             'tanggal' => '2026-08-01', 'jenis_aset' => 'komputer', 'nama_aset' => 'PC-SATU', 'nama_aset_public' => 'PC***SATU',
             'serial' => 'SNK1', 'serial_public' => '****', 'computer_id' => self::KOMPUTER, 'kegiatan' => 'Perawatan',
@@ -137,7 +138,7 @@ class QrPindaiTest extends TestCase
 
     public function test_komputer_diutamakan_dari_printer_untuk_serial_yang_sama(): void
     {
-        DB::table('printers')->insert(['id' => (string) \Illuminate\Support\Str::uuid(), 'serial' => 'SNK1', 'serial_public' => '****', 'unit' => 'BUKAN-INI', 'status' => 'Aktif']);
+        DB::table('printers')->insert(['id' => (string) Str::uuid(), 'serial' => 'SNK1', 'serial_public' => '****', 'unit' => 'BUKAN-INI', 'status' => 'Aktif']);
 
         $this->get('/qr/SNK1')->assertOk()->assertSee('PC***SATU')->assertDontSee('BUKAN-INI');
     }

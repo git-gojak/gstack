@@ -1,0 +1,40 @@
+name: Rapikan kode (pint)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rapikan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, sqlite3, pdo_sqlite, pdo_pgsql, gd
+
+      - name: Pasang dependensi
+        run: composer install --no-interaction
+
+      - name: Rapikan dengan Pint
+        run: vendor/bin/pint
+
+      - name: Simpan hasil rapi-rapi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b rapikan-kode-pint
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Rapikan gaya kode dengan Pint"
+            git push -u origin rapikan-kode-pint --force
+          else
+            echo "Tidak ada perubahan dari Pint."
+          fi

@@ -46,7 +46,7 @@ class QrPindaiTest extends TestCase
         DB::statement("create view computers_public_data as select id, komputer_public as komputer, merek, model, serial_public as serial, pengguna, tahun, cpu, core, thread, ram, storage, gpu, os, status from computers where lower(status) <> 'arsip'");
         DB::table('computers')->insert([
             ['id' => self::KOMPUTER, 'komputer' => 'PC-SATU', 'komputer_public' => 'PC***SATU', 'merek' => 'Dell', 'model' => 'Optiplex', 'serial' => 'SNK1', 'serial_public' => '****', 'pengguna' => 'Budi', 'status' => 'Aktif'],
-            ['id' => self::KOMPUTER_ARSIP, 'komputer' => 'PC-LAMA', 'komputer_public' => 'PC***LAMA', 'serial' => 'SNK9', 'serial_public' => '****', 'status' => 'Arsip'],
+            ['id' => self::KOMPUTER_ARSIP, 'komputer' => 'PC-LAMA', 'komputer_public' => 'PC***LAMA', 'merek' => null, 'model' => null, 'serial' => 'SNK9', 'serial_public' => '****', 'pengguna' => null, 'status' => 'Arsip'],
         ]);
 
         Schema::create('printers', function (Blueprint $table) {

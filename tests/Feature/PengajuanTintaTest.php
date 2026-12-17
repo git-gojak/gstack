@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\InkRequestService;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -71,7 +72,7 @@ class PengajuanTintaTest extends TestCase
         $this->tambahPrinter(['unit' => 'A', 'tinta' => '001', 'status' => 'Arsip']);
         $this->tambahPrinter(['unit' => 'B', 'tinta' => '001', 'status' => 'Aktif']);
 
-        $hasil = app(\App\Services\InkRequestService::class)->hitung();
+        $hasil = app(InkRequestService::class)->hitung();
 
         $this->assertSame(1, $hasil['printer_aktif']);
         $this->assertSame(1, $hasil['printer_terhitung']);
@@ -83,7 +84,7 @@ class PengajuanTintaTest extends TestCase
         $this->tambahPrinter(['unit' => 'C', 'tinta' => 'XYZ']);
         $this->tambahPrinter(['unit' => 'D', 'tinta' => '001 003']); // dua tipe sekaligus → tidak dikenali
 
-        $hasil = app(\App\Services\InkRequestService::class)->hitung();
+        $hasil = app(InkRequestService::class)->hitung();
 
         $this->assertCount(3, $hasil['tidak_terhitung']);
         $this->assertSame(0, $hasil['printer_terhitung']);
@@ -94,7 +95,7 @@ class PengajuanTintaTest extends TestCase
         $this->tambahPrinter(['unit' => 'A', 'tinta' => '001']);
         $this->tambahPrinter(['unit' => 'A', 'tinta' => '001']);
 
-        $hasil = app(\App\Services\InkRequestService::class)->hitung();
+        $hasil = app(InkRequestService::class)->hitung();
 
         $this->assertCount(1, $hasil['rincian']);
         $baris = $hasil['rincian'][0];
@@ -114,7 +115,7 @@ class PengajuanTintaTest extends TestCase
             $this->tambahPrinter(['unit' => 'A', 'tinta' => '001']);
         }
 
-        $hasil = app(\App\Services\InkRequestService::class)->hitung();
+        $hasil = app(InkRequestService::class)->hitung();
 
         $this->assertCount(4, $hasil['tahap']);
         foreach ($hasil['tahap'] as $t) {

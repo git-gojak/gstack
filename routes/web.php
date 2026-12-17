@@ -6,6 +6,7 @@ use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KelolaKomputerController;
 use App\Http\Controllers\KelolaPrinterController;
+use App\Http\Controllers\InkRequestController;
 use App\Http\Controllers\KomputerController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\PrinterController;
@@ -52,6 +53,9 @@ Route::middleware(['auth', PastikanAdminAktif::class])->group(function () {
         Route::post('/{id}/aktifkan', 'aktifkan')->whereUuid('id')->name('printer.aktifkan');
     });
     Route::post('/qr/cetak', [QrController::class, 'cetak'])->middleware('throttle:10,1')->name('qr.cetak');
+
+    Route::get('/pengajuan-tinta', [InkRequestController::class, 'index'])->name('tinta.index');
+    Route::get('/pengajuan-tinta/pdf', [InkRequestController::class, 'pdf'])->middleware('throttle:10,1')->name('tinta.pdf');
 
     Route::get('/akun/password', [PasswordController::class, 'ubah'])->name('akun.password');
     Route::post('/akun/password', [PasswordController::class, 'simpan'])->middleware('throttle:reset');

@@ -21,4 +21,15 @@ return [
         'margin_qr_px' => 8,
         'maks_pilihan' => 500,
     ],
+
+    // Pengajuan tinta (PRD F9). Harga per botol, Rupiah.
+    'tinta' => [
+        'harga' => [
+            '001' => ['BK' => 225000, 'C' => 110000, 'M' => 110000, 'Y' => 110000],
+            '003' => ['BK' => 110000, 'C' => 110000, 'M' => 110000, 'Y' => 110000],
+            '664' => ['BK' => 100000, 'C' => 100000, 'M' => 100000, 'Y' => 100000],
+        ],
+        'botol_per_printer' => ['BK' => 2, 'C' => 1, 'M' => 1, 'Y' => 1],
+        'jumlah_tahap' => 4,
+    ],
 ];

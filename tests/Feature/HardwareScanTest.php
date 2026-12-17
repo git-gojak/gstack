@@ -42,7 +42,7 @@ class HardwareScanTest extends TestCase
         DB::table('computers')->insert([
             'id' => self::KOMPUTER, 'komputer' => 'PC-SATU', 'merek' => 'Dell', 'model' => 'Optiplex',
             'serial' => 'SNK1', 'pengguna' => 'Budi', 'cpu' => 'Intel i5', 'ram' => '8 GB', 'storage' => '256 GB SSD',
-            'gpu' => '-', 'os' => 'Windows 10', 'status' => 'Aktif', 'tahun' => 2020,
+            'gpu' => '-', 'os' => 'Windows 10', 'status' => 'Aktif', 'tahun' => 2020, 'core' => 4, 'thread' => 8,
         ]);
 
         Schema::create('maintenance', function (Blueprint $table) {

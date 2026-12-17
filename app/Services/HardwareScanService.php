@@ -40,8 +40,7 @@ class HardwareScanService
     }
 
     /**
-     * @param  array<string, mixed>  $isian  sudah divalidasi: scan_id, serial, komputer, merek, model,
-     *                                        cpu, core, thread, ram, storage, gpu, os, pengguna, tahun, scan_terakhir
+     * @param  array<string, mixed>  $isian  sudah divalidasi: scan_id, serial, data hardware, pengguna, tahun, scan_terakhir
      * @return array{komputer: string, ada_perubahan: bool}
      */
     public function simpan(string $authId, array $isian): array

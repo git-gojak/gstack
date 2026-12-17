@@ -6,6 +6,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class HardwareScanTest extends TestCase
@@ -69,7 +70,7 @@ class HardwareScanTest extends TestCase
     private function isianDasar(array $override = []): array
     {
         return array_merge([
-            'scan_id' => (string) \Illuminate\Support\Str::uuid(),
+            'scan_id' => (string) Str::uuid(),
             'serial' => 'SNK1',
             'komputer' => 'PC-SATU',
             'merek' => 'Dell',

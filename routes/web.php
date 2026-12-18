@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\KelolaKomputerController;
 use App\Http\Controllers\KelolaPrinterController;
 use App\Http\Controllers\KomputerController;
@@ -18,6 +19,8 @@ Route::view('/panduan', 'panduan.index')->name('panduan');
 Route::get('/komputer', KomputerController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('komputer');
 Route::get('/printer', PrinterController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('printer');
 Route::get('/maintenance', MaintenanceController::class)->middleware(PastikanAdminAktif::class.':opsional')->name('maintenance');
+Route::get('/evaluasi/komputer', [EvaluationController::class, 'komputer'])->middleware(PastikanAdminAktif::class.':opsional')->name('evaluasi.komputer');
+Route::get('/evaluasi/printer', [EvaluationController::class, 'printer'])->middleware(PastikanAdminAktif::class.':opsional')->name('evaluasi.printer');
 Route::get('/qr', [QrController::class, 'pindai'])->middleware(PastikanAdminAktif::class.':opsional')->name('qr.pindai');
 Route::get('/qr/{serial}', [QrController::class, 'info'])->middleware([PastikanAdminAktif::class.':opsional', 'throttle:30,1'])->name('qr.info');
 

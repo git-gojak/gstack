@@ -20,6 +20,11 @@
                 <p class="mb-3 rounded-[10px] border border-line bg-input p-3 text-sm text-ok" role="status">{{ session('pesan') }}</p>
             @endif
 
+            <a href="{{ route('evaluasi.komputer') }}" class="mb-3 flex min-h-11 w-fit items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+                <x-tabler-list-check class="size-5" aria-hidden="true" />
+                Evaluasi Komputer
+            </a>
+
             @auth
                 <form id="form-qr-komputer" method="POST" action="{{ route('qr.cetak') }}" target="_blank" class="contents">
                     @csrf

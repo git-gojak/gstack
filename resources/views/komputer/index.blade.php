@@ -34,6 +34,10 @@
                         <x-tabler-qrcode class="size-5" aria-hidden="true" />
                         Cetak QR
                     </button>
+                    <a href="{{ route('hardware-scan.index') }}" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+                        <x-tabler-scan class="size-5" aria-hidden="true" />
+                        Scan Perangkat
+                    </a>
                 </div>
             @endauth
 

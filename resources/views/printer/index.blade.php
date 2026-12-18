@@ -26,6 +26,10 @@
                         <x-tabler-qrcode class="size-5" aria-hidden="true" />
                         Cetak QR
                     </button>
+                    <a href="{{ route('tinta.index') }}" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+                        <x-tabler-droplet class="size-5" aria-hidden="true" />
+                        Pengajuan Tinta
+                    </a>
                 </div>
             @endauth
 

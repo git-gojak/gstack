@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CatatMaintenanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HardwareScanController;
+use App\Http\Controllers\InkRequestController;
 use App\Http\Controllers\KelolaKomputerController;
 use App\Http\Controllers\KelolaPrinterController;
 use App\Http\Controllers\KomputerController;
@@ -57,6 +58,9 @@ Route::middleware(['auth', PastikanAdminAktif::class])->group(function () {
     Route::get('/perangkat/scan', [HardwareScanController::class, 'index'])->name('hardware-scan.index');
     Route::get('/hardware-scan/cek/{serial}', [HardwareScanController::class, 'cek'])->middleware('throttle:30,1')->name('hardware-scan.cek');
     Route::post('/hardware-scan', [HardwareScanController::class, 'simpan'])->middleware('throttle:20,1')->name('hardware-scan.simpan');
+
+    Route::get('/pengajuan-tinta', [InkRequestController::class, 'index'])->name('tinta.index');
+    Route::get('/pengajuan-tinta/pdf', [InkRequestController::class, 'pdf'])->middleware('throttle:10,1')->name('tinta.pdf');
 
     Route::get('/akun/password', [PasswordController::class, 'ubah'])->name('akun.password');
     Route::post('/akun/password', [PasswordController::class, 'simpan'])->middleware('throttle:reset');

@@ -22,6 +22,24 @@ return [
         'maks_pilihan' => 500,
     ],
 
+    // Standar evaluasi perangkat (PRD F8). Lihat skill glaravel-aturan-bisnis.
+    'evaluasi' => [
+        'komputer' => [
+            'usia' => ['layak_maks' => 8, 'perhatikan_maks' => 12],
+            'prosesor_intel_generasi' => ['ganti_maks' => 5, 'perhatikan_maks' => 7],
+            'core' => ['ganti_maks' => 1, 'perhatikan_maks' => 3],
+            'thread' => ['ganti_maks' => 4, 'perhatikan_maks' => 11],
+            'ram_minimum_gb' => 4,
+            'ram_ddr4_perhatikan_maks_gb' => 8,
+            'ram_ddr5_perhatikan_maks_gb' => 7,
+            'aturan_khusus' => ['usia_min' => 9, 'kelas_cpu' => 3, 'core_maks' => 2, 'jenis_ram' => 'DDR3'],
+        ],
+        'printer' => [
+            'usia' => ['layak_maks' => 5, 'perhatikan_maks' => 8],
+            'perbaikan' => ['layak_maks' => 1, 'perhatikan_maks' => 3],
+        ],
+    ],
+
     // Pengajuan tinta (PRD F9). Harga per botol, Rupiah.
     'tinta' => [
         'harga' => [

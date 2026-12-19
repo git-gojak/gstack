@@ -27,11 +27,12 @@
     </script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 <body class="bg-main font-sans text-ink antialiased">
     <div class="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center p-4">
         <div class="mb-5 flex items-center justify-between gap-3">
-            <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3">
+            <a href="{{ route('dashboard') }}" wire:navigate class="flex min-h-11 items-center gap-3">
                 <span class="grid size-10 place-items-center rounded-xl bg-primary font-bold text-on-primary">GL</span>
                 <span class="font-bold">GLaravel</span>
             </a>
@@ -44,7 +45,9 @@
             @endif
             {{ $slot }}
         </main>
-        <a href="{{ route('dashboard') }}" class="mt-3 flex min-h-11 items-center justify-center text-sm text-muted underline">Kembali ke dasbor</a>
+        <a href="{{ route('dashboard') }}" wire:navigate class="mt-3 flex min-h-11 items-center justify-center text-sm text-muted underline">Kembali ke dasbor</a>
     </div>
+
+    @livewireScripts
 </body>
 </html>

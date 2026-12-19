@@ -40,6 +40,7 @@
     </script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 <body
     class="bg-main font-sans text-ink antialiased"
@@ -59,7 +60,7 @@
                 @foreach ($menu as $item)
                     @php($aktif = $item['label'] === $title)
                     <{{ $item['url'] ? 'a' : 'button' }}
-                        @if ($item['url']) href="{{ $item['url'] }}" @else type="button" x-on:click="$dispatch('belum-tersedia', '{{ $item['label'] }}')" @endif
+                        @if ($item['url']) href="{{ $item['url'] }}" wire:navigate @else type="button" x-on:click="$dispatch('belum-tersedia', '{{ $item['label'] }}')" @endif
                         @if ($aktif) aria-current="page" @endif
                         @class([
                             'flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-left text-[15px]',
@@ -87,7 +88,7 @@
                     </div>
                 </div>
                 <div class="flex shrink-0 items-center gap-2 lg:gap-3">
-                    <a href="{{ route('qr.pindai') }}" class="hidden size-11 place-items-center rounded-[10px] border border-line lg:grid" aria-label="Pindai QR">
+                    <a href="{{ route('qr.pindai') }}" wire:navigate class="hidden size-11 place-items-center rounded-[10px] border border-line lg:grid" aria-label="Pindai QR">
                         <x-tabler-qrcode class="size-5" aria-hidden="true" />
                     </a>
                     <x-theme-toggle />
@@ -99,7 +100,7 @@
 
                 {{-- Di HP tidak ada sidebar, jadi Panduan dibuka dari sini. --}}
                 <p class="mt-4 text-center lg:hidden">
-                    <a href="{{ route('panduan') }}" class="inline-flex min-h-11 items-center gap-2 text-sm text-muted underline">
+                    <a href="{{ route('panduan') }}" wire:navigate class="inline-flex min-h-11 items-center gap-2 text-sm text-muted underline">
                         <x-tabler-book class="size-4" aria-hidden="true" />
                         Panduan
                     </a>
@@ -122,6 +123,7 @@
                 <div class="flex justify-center">
                     <a
                         href="{{ route('qr.pindai') }}"
+                        wire:navigate
                         class="-mt-2.5 grid size-15 place-items-center rounded-full border-4 border-main bg-primary text-on-primary"
                         aria-label="Pindai QR"
                     >
@@ -132,7 +134,7 @@
                 @php($item = $menu[$kunci])
                 @php($aktif = $item['label'] === $title)
                 <{{ $item['url'] ? 'a' : 'button' }}
-                    @if ($item['url']) href="{{ $item['url'] }}" @else type="button" x-on:click="$dispatch('belum-tersedia', '{{ $item['label'] }}')" @endif
+                    @if ($item['url']) href="{{ $item['url'] }}" wire:navigate @else type="button" x-on:click="$dispatch('belum-tersedia', '{{ $item['label'] }}')" @endif
                     @if ($aktif) aria-current="page" @endif
                     @class([
                         'flex min-h-[72px] min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 text-[11px]',
@@ -146,5 +148,7 @@
             @endif
         @endforeach
     </nav>
+
+    @livewireScripts
 </body>
 </html>

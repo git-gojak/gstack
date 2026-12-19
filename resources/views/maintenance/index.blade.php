@@ -14,7 +14,7 @@
             @endif
 
             @auth
-                <a href="{{ route('maintenance.catat') }}" class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
+                <a href="{{ route('maintenance.catat') }}" wire:navigate class="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary sm:w-fit">
                     <x-tabler-plus class="size-5" aria-hidden="true" />
                     Catat
                 </a>
@@ -61,7 +61,7 @@
                                     'arah' => ! $aktif ? 'naik' : ($arah === 'naik' ? 'turun' : null),
                                 ]))
                                 <th scope="col" class="font-semibold" @if ($aktif) aria-sort="{{ $arah === 'naik' ? 'ascending' : 'descending' }}" @endif>
-                                    <a href="{{ route('maintenance', $tujuan) }}" @class(['flex min-h-11 items-center gap-1 p-2 whitespace-nowrap', 'text-ink' => $aktif])>
+                                    <a href="{{ route('maintenance', $tujuan) }}" wire:navigate @class(['flex min-h-11 items-center gap-1 p-2 whitespace-nowrap', 'text-ink' => $aktif])>
                                         {{ $judul }}
                                         <span aria-hidden="true">{{ ! $aktif ? '↕' : ($arah === 'naik' ? '↑' : '↓') }}</span>
                                     </a>

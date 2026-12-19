@@ -1,6 +1,6 @@
 {{-- Tombol akun di kanan atas: "Masuk" untuk pengunjung, inisial + menu untuk Admin. --}}
 @guest
-    <a href="{{ route('login') }}" class="grid size-11 place-items-center rounded-full border border-line bg-panel text-[11px] font-bold">Masuk</a>
+    <a href="{{ route('login') }}" wire:navigate class="grid size-11 place-items-center rounded-full border border-line bg-panel text-[11px] font-bold">Masuk</a>
 @endguest
 
 @auth
@@ -17,7 +17,7 @@
             <p class="truncate px-3 pt-2 text-sm font-semibold">{{ auth()->user()->nama }}</p>
             <p class="truncate px-3 pb-2 text-xs text-muted">{{ auth()->user()->email }}</p>
             <hr class="border-line">
-            <a href="{{ route('akun.password') }}" class="flex min-h-11 items-center rounded-[10px] px-3 text-[15px]">Ganti password</a>
+            <a href="{{ route('akun.password') }}" wire:navigate class="flex min-h-11 items-center rounded-[10px] px-3 text-[15px]">Ganti password</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="flex min-h-11 w-full cursor-pointer items-center rounded-[10px] px-3 text-left text-[15px] text-bad">Keluar</button>

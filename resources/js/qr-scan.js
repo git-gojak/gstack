@@ -9,6 +9,17 @@ function status(teks) {
     }
 }
 
+let scannerAktif = null;
+
+function berhenti() {
+    if (!scannerAktif) return;
+    const scanner = scannerAktif;
+    scannerAktif = null;
+    scanner.stop().then(() => scanner.clear()).catch(() => {
+        // Kamera sudah ditutup atau gagal berhenti — tidak masalah, kita sedang pindah halaman.
+    });
+}
+
 async function mulai() {
     const wadah = document.getElementById('qr-reader');
     if (!wadah) return;
@@ -20,6 +31,7 @@ async function mulai() {
 
     const basis = wadah.dataset.infoBase || '/qr';
     const scanner = new Html5Qrcode('qr-reader');
+    scannerAktif = scanner;
     let selesai = false;
 
     try {
@@ -38,6 +50,7 @@ async function mulai() {
                 } catch (error) {
                     // Kamera sudah ditutup atau gagal berhenti — tidak masalah, tetap lanjut.
                 }
+                scannerAktif = null;
 
                 window.location.href = basis + '/' + encodeURIComponent(teksTerbaca.trim());
             },
@@ -53,8 +66,9 @@ async function mulai() {
     }
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mulai);
-} else {
-    mulai();
-}
+// 'livewire:navigated' jalan setelah halaman pertama dimuat MAUPUN setelah
+// pindah halaman lewat wire:navigate — jadi kamera selalu dinyalakan ulang.
+// 'livewire:navigating' jalan sesaat sebelum pindah halaman, dipakai untuk
+// mematikan kamera supaya tidak tetap menyala di latar belakang.
+document.addEventListener('livewire:navigated', mulai);
+document.addEventListener('livewire:navigating', berhenti);

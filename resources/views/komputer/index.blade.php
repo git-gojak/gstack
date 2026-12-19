@@ -20,7 +20,7 @@
                 <p class="mb-3 rounded-[10px] border border-line bg-input p-3 text-sm text-ok" role="status">{{ session('pesan') }}</p>
             @endif
 
-            <a href="{{ route('evaluasi.komputer') }}" class="mb-3 flex min-h-11 w-fit items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+            <a href="{{ route('evaluasi.komputer') }}" wire:navigate class="mb-3 flex min-h-11 w-fit items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
                 <x-tabler-list-check class="size-5" aria-hidden="true" />
                 Evaluasi Komputer
             </a>
@@ -31,7 +31,7 @@
                     <input type="hidden" name="jenis" value="komputer">
                 </form>
                 <div class="mb-3 flex flex-wrap gap-2">
-                    <a href="{{ route('komputer.tambah') }}" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary">
+                    <a href="{{ route('komputer.tambah') }}" wire:navigate class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary">
                         <x-tabler-plus class="size-5" aria-hidden="true" />
                         Tambah
                     </a>
@@ -39,7 +39,7 @@
                         <x-tabler-qrcode class="size-5" aria-hidden="true" />
                         Cetak QR
                     </button>
-                    <a href="{{ route('hardware-scan.index') }}" class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
+                    <a href="{{ route('hardware-scan.index') }}" wire:navigate class="flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line px-4 font-semibold">
                         <x-tabler-scan class="size-5" aria-hidden="true" />
                         Scan Perangkat
                     </a>
@@ -68,7 +68,7 @@
                 Total {{ $total }} komputer aktif · Diperbarui {{ $diperbarui }}
                 @if ($admin)
                     <span class="mt-1 block">
-                        <a href="{{ route('komputer', array_filter(['q' => $cari, 'urut' => $urut, 'arah' => $urut ? $arah : null, 'per' => $per === '10' ? null : $per, 'arsip' => $denganArsip ? null : '1'])) }}" class="underline">
+                        <a href="{{ route('komputer', array_filter(['q' => $cari, 'urut' => $urut, 'arah' => $urut ? $arah : null, 'per' => $per === '10' ? null : $per, 'arsip' => $denganArsip ? null : '1'])) }}" wire:navigate class="underline">
                             {{ $denganArsip ? 'Sembunyikan arsip' : 'Tampilkan arsip' }}
                         </a>
                         ({{ $arsip }} diarsipkan)
@@ -104,7 +104,7 @@
                                         'arah' => ! $aktif ? 'naik' : ($arah === 'naik' ? 'turun' : null),
                                     ]))
                                     <th scope="col" class="font-semibold" @if ($aktif) aria-sort="{{ $arah === 'naik' ? 'ascending' : 'descending' }}" @endif>
-                                        <a href="{{ route('komputer', $tujuan) }}" @class(['flex min-h-11 items-center gap-1 p-2 whitespace-nowrap', 'text-ink' => $aktif])>
+                                        <a href="{{ route('komputer', $tujuan) }}" wire:navigate @class(['flex min-h-11 items-center gap-1 p-2 whitespace-nowrap', 'text-ink' => $aktif])>
                                             {{ $judul }}
                                             <span aria-hidden="true">{{ ! $aktif ? '↕' : ($arah === 'naik' ? '↑' : '↓') }}</span>
                                         </a>
@@ -155,7 +155,7 @@
                                                         </button>
                                                     </form>
                                                 @else
-                                                    <a href="{{ route('komputer.ubah', $item->id) }}" class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="Ubah {{ $item->komputer }}" title="Ubah">
+                                                    <a href="{{ route('komputer.ubah', $item->id) }}" wire:navigate class="grid size-11 place-items-center rounded-[10px] border border-line" aria-label="Ubah {{ $item->komputer }}" title="Ubah">
                                                         <x-tabler-pencil class="size-4" aria-hidden="true" />
                                                     </a>
                                                     <form method="POST" action="{{ route('komputer.arsip', $item->id) }}" x-data x-on:submit="if (! confirm(@js('Arsipkan '.$item->komputer.'?'))) $event.preventDefault()">

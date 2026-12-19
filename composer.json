@@ -12,6 +12,7 @@
         "endroid/qr-code": "^6.0",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
+        "livewire/livewire": "^3.6",
         "secondnetwork/blade-tabler-icons": "^3.57"
     },
     "require-dev": {

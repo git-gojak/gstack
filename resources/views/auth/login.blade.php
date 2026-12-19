@@ -9,5 +9,5 @@
         </label>
         <x-button>Masuk</x-button>
     </form>
-    <a href="{{ route('password.request') }}" class="mt-3 flex min-h-11 items-center justify-center text-sm underline">Lupa password / atur password pertama</a>
+    <a href="{{ route('password.request') }}" wire:navigate class="mt-3 flex min-h-11 items-center justify-center text-sm underline">Lupa password / atur password pertama</a>
 </x-layouts.auth>

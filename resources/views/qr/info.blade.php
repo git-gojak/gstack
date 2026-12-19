@@ -7,7 +7,7 @@
                 Perangkat tidak ditemukan dalam inventaris. Pastikan QR belum rusak, lalu coba lagi.
             </x-empty-state>
 
-            <a href="{{ route('qr.pindai') }}" class="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary">
+            <a href="{{ route('qr.pindai') }}" wire:navigate class="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-4 font-semibold text-on-primary">
                 <x-tabler-qrcode class="size-5" aria-hidden="true" />
                 Pindai Lagi
             </a>

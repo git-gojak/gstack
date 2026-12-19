@@ -41,7 +41,7 @@
 
             <div class="flex flex-col gap-2">
                 <x-button x-bind:disabled="mengirim">Simpan</x-button>
-                <a href="{{ route('printer') }}" class="flex min-h-11 items-center justify-center text-sm underline">Batal</a>
+                <a href="{{ route('printer') }}" wire:navigate class="flex min-h-11 items-center justify-center text-sm underline">Batal</a>
             </div>
         </form>
     </div>

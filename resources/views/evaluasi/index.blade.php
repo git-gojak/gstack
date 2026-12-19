@@ -10,11 +10,11 @@
     @else
         <section class="min-w-0 rounded-2xl border border-line bg-panel p-4 lg:p-5">
             <div class="flex flex-wrap gap-2 text-sm font-semibold">
-                <a href="{{ route('evaluasi.komputer') }}" @class(['flex min-h-11 items-center gap-1.5 rounded-[10px] border border-line px-3', 'bg-primary text-on-primary' => $jenis === 'komputer'])>
+                <a href="{{ route('evaluasi.komputer') }}" wire:navigate @class(['flex min-h-11 items-center gap-1.5 rounded-[10px] border border-line px-3', 'bg-primary text-on-primary' => $jenis === 'komputer'])>
                     <x-tabler-device-desktop class="size-4" aria-hidden="true" />
                     Komputer
                 </a>
-                <a href="{{ route('evaluasi.printer') }}" @class(['flex min-h-11 items-center gap-1.5 rounded-[10px] border border-line px-3', 'bg-primary text-on-primary' => $jenis === 'printer'])>
+                <a href="{{ route('evaluasi.printer') }}" wire:navigate @class(['flex min-h-11 items-center gap-1.5 rounded-[10px] border border-line px-3', 'bg-primary text-on-primary' => $jenis === 'printer'])>
                     <x-tabler-printer class="size-4" aria-hidden="true" />
                     Printer
                 </a>

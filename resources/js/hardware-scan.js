@@ -125,7 +125,9 @@ async function mulai() {
     if (tombolCoba) tombolCoba.onclick = mulai;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+// 'livewire:navigated' jalan setelah halaman pertama dimuat MAUPUN setelah
+// pindah halaman lewat wire:navigate, supaya pemindaian selalu otomatis mulai.
+document.addEventListener('livewire:navigated', () => {
     const tombolCoba = document.getElementById('hw-coba-lagi');
     if (tombolCoba) tombolCoba.onclick = mulai;
 

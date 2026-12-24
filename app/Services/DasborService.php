@@ -65,8 +65,6 @@ class DasborService
             $kondisi[isset($kondisi[$nilai]) ? $nilai : 'Belum Ada Data'][$jenis]++;
         }
         $baik = $kondisi['Baik']['komputer'] + $kondisi['Baik']['printer'];
-        $kondisi['Rusak']['komputer'] += $arsipKomputer;
-        $kondisi['Rusak']['printer'] += $arsipPrinter;
 
         $jadwal = $perawatanTerbaru
             ->filter(fn (object $m) => $m->jadwal && isset($aktif[$kunci($m)]))
@@ -129,7 +127,7 @@ class DasborService
             'kondisi' => [
                 ['nama' => 'Baik', 'titik' => 'bg-ok', ...$kondisi['Baik']],
                 ['nama' => 'Perlu Perhatian', 'titik' => 'bg-warn', ...$kondisi['Perlu Perhatian']],
-                ['nama' => 'Rusak (termasuk arsip)', 'titik' => 'bg-bad', ...$kondisi['Rusak']],
+                ['nama' => 'Rusak', 'titik' => 'bg-bad', ...$kondisi['Rusak']],
                 ['nama' => 'Belum Ada Data', 'titik' => 'bg-muted', ...$kondisi['Belum Ada Data']],
             ],
         ];
